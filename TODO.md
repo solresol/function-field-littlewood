@@ -23,6 +23,18 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 29 November decision
+
+Retire projector necessity from the last three digits and invertible
+nonprimitive blocks at five. At both known accepting endpoints the
+primitive return fixes the forced vector, with distinct transverse
+eigenvalues. Next test whether a parent-state relation transports the
+normalized fixed line together with the prescribed nonprimitive output
+across a digit, including the rejected switch as a control. The next
+formal lemma should identify the four graph-block equations with actual
+phase-four merge membership, enabling use of
+`primitive_graph_split_iff` on stream states. Uniform sharpness remains open.
+
 ## 28 November decision
 
 At the accepting separator the primitive return T₁T₀ is a rank-one

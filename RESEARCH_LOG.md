@@ -1,5 +1,49 @@
 # Research log
 
+## Sunday, 29 November 2026 (Sydney)
+
+**Auxiliary mathematical progress.** Acceptance after the separator suffix
+((0,1),(1,1),(1,1)) does not force a primitive projector, even for actual
+correlated graph children with both nonprimitive blocks invertible at five.
+Start at (q,k)=(62,8), repeat (1,1) 68 times, append (0,0),(0,1), then
+the separator suffix. With t=q+1 the endpoint is
+(595018176841575296925668,85002596691653613846511).
+
+In Saturday's root order the two primitive input rows of the right-hand
+graph block are 4203,4022 for child zero and 4022,4203 for child one.
+Both graphs have identity input block. Transpose and multiply by 3 as in
+Saturday's phase-four calculation. The nonprimitive blocks have rows
+(2,2),(4,1) and (2,2),(1,4), respectively, with determinants 4 and 1
+modulo five. Both send (2,2) to (3,0). The primitive blocks are the
+identity and the coordinate swap. Thus x=y=(2,2) satisfies all four
+split equations. The primitive return fixes the diagonal and negates the
+antidiagonal, so has determinant 4 and squares to the identity. This
+refutes the local necessity hypothesis. It leaves Saturday's particular
+projector intact.
+
+Replay with `python3 -m search.swap_return`. The exact boundary recursion
+checks both graph blocks and the parent target. An independent exterior
+recursion checks terminal contraction from the integral seed through
+index 80 inclusive (about 2 s). Discovery enumerated phase-four windows
+t=4,12,…,1020 and k=7,15,…,255 (6.2 s), then two arbitrary prefix
+digits before the separator on the 126 and 62 rays after 0–118
+repetitions, stopping at the first counterexample (4.7 s). All arithmetic
+used standard-library Python, with no random seed. Sunday's reruns of
+`python3 -m search.repeated_ray_cycle` (5.3 s) and
+`python3 -m search.separating_suffix` (2.4 s) reproduced the full-state
+returns and switch/repeat separation. The week's two periodic rays reject
+pure repetition at five, while a suffix distinguishes states. The Lean
+split criteria apply given the child maps. Today's graph identification
+is a computer-assisted ordinary calculation.
+
+The latest handoff recorded in this checkout is the [21 November summary](results/2026-11-22-split-lines.md);
+a 28 November weekly review was unavailable here. Rechecked
+[Lai–Sprang v1, Theorem 1.2](https://arxiv.org/html/2606.00633v1) on
+29 November Sydney. It covers every irreducible P over every odd-characteristic
+field. The question here is uniform sharpness for that series. The r=1
+comparison and characteristic-two frontier remain separate. No binary
+candidate or novelty claim was introduced.
+
 ## Saturday, 28 November 2026 (Sydney)
 
 At the 27 November separator the primitive-root return on the accepting path
