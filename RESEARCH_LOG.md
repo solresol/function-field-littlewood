@@ -1,5 +1,48 @@
 # Research log
 
+## Monday, 30 November 2026 (Sydney)
+
+**Auxiliary mathematical progress.** The four square relations of a
+correlated state cannot each be compressed to their input domain and
+zero-input moment space while preserving deterministic terminal decisions,
+even with the phase, capped size, and both indices modulo eight retained.
+
+Over F₅ start at the projector and swap endpoints of 28 and 29 November,
+respectively, and append (0,1) to each. Both then have (t,k) ≡ (7,7)
+modulo eight and k ≥ 4. For R = R(t+d,k+i,k+i), let D be its input
+projection and V = {v : (0,v) lies in R}. In root order (1,2,3,4)
+the exact common data for (d,i)=(0,0) are D={u : u₄=−u₁} and
+V=span(1,0,0,1). For the other three choices in {0,1}² the data are
+D=F₅⁴ and V=0. Yet appending (1,1) twice rejects on the projector
+path and accepts on the swap path. Equal summaries would give identical
+answers on this common continuation under any deterministic transition
+and readout. This disproves their sufficiency.
+
+A relation also determines a map D → F₅⁴/V. At (0,0) the class of
+the output for input (0,1,0,0) has representatives (0,1,0,1) and
+(0,0,0,3) on the two paths. Their difference lies outside V. This
+identifies discarded information without proving that this single class
+is sufficient. It leaves open transport with further primitive split data.
+
+Replay with `python3 -m search.square_marginals` (4.1 s, standard-library
+Python, exact arithmetic, no random seed). Boundary recursion compares
+all four square pairs. Independent exterior recursion checks both final
+decisions with integral seeds through indices 144 and 80 inclusive.
+Discovery checked all four digits and all length-two and length-three
+continuations of the projector, swap and supplied unipotent endpoints.
+Their accepting continuations through length two agreed. Length three
+separated the controls and led to the intermediate collision above.
+This is an ordinary computer-assisted exclusion at five. It supplies
+neither a uniform attainment proof nor a new characteristic-two construction.
+
+The latest weekly handoff available in this checkout is the [21 November
+summary](results/2026-11-22-split-lines.md). A 28 November review was
+unavailable here. Rechecked [Lai–Sprang v1, Theorem 1.2 and Remark
+1.3](https://arxiv.org/html/2606.00633v1) on 30 November Sydney. The
+lower product bound covers arbitrary odd-characteristic fields and every
+irreducible P. The r=1 stream coincides with the Adiceam–Badziahin
+comparison. Today's exclusion concerns sharpness for the specified stream.
+
 ## Sunday, 29 November 2026 (Sydney)
 
 **Auxiliary mathematical progress.** Acceptance after the separator suffix

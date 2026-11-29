@@ -23,6 +23,15 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 30 November decision
+
+Retire the four square input domains and zero-input moment spaces as a
+complete transport state. The [two-step collision](RESEARCH_LOG.md#monday-30-november-2026-sydney)
+retains all eight subspaces. Trace the two repeat digits backwards to
+identify which evaluations of the quotient maps D → F₅⁴/V enter the
+normalized terminal equations. Test those evaluations on the rejected
+switch before proposing a closed transition. Uniform Δₚ=2N remains open.
+
 ## 29 November decision
 
 Retire projector necessity from the last three digits and invertible
