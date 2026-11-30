@@ -1,5 +1,34 @@
 # Research log
 
+## Tuesday, 1 December 2026 (Sydney)
+
+**Auxiliary mathematical progress (Lean).** Can one eliminate a split at
+an actual even-start terminal merge while retaining a singular second child?
+Yes, whenever the first square Hankel matrix is invertible.
+`relation_even_target_one_split_iff` applies at every shift 2s and size k
+under the dyadic stream and root hypotheses of the even recurrence.
+For a primitive split y, force the first child with −diag(w zˢ)(α+y).
+Its unique moment response v is Eᵀ H⁻¹ E applied to that input, with
+H at shift s and size ⌈k/2⌉. Test that v agrees with α on square
+coordinates. The only remaining membership test asks the actual child
+at s+1 of size ⌊k/2⌋ for output α+y at input −diag(w zˢ)v.
+Existence of such a y is equivalent to parent acceptance. The second
+child may have multiple outputs at that input.
+
+This derives the input/output pair to query on one side of a digit.
+The determinant hypothesis is on H itself. A full boundary graph alone
+does not supply this hypothesis. Persistence of this chart and a uniform
+accepting path remain open. No prime search or randomized inputs.
+Prepared Lean 4.35.0, guarded `lake build FunctionFieldLittlewood.MergeResidual`
+(module 2.2 s). Import and `#print axioms` for both new lemmas gave only
+propext, Classical.choice and Quot.sound.
+
+Latest in-tree weekly handoff found: [21 November](results/2026-11-22-split-lines.md).
+Rechecked [Lai–Sprang v1, Theorem 1.2 and Remark 1.3](https://arxiv.org/html/2606.00633v1)
+on 1 December. Their positive lower bound holds for arbitrary odd-characteristic
+fields and irreducible P. The r=1 stream is the Adiceam–Badziahin comparison.
+Today's equivalence concerns sharpness for this series.
+
 ## Monday, 30 November 2026 (Sydney)
 
 **Auxiliary mathematical progress.** The four square relations of a

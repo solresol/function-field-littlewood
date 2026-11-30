@@ -2,6 +2,7 @@ module
 
 public import FunctionFieldLittlewood.TargetPreimage
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section
 
@@ -136,5 +137,49 @@ theorem primitive_graph_split_iff
     simpa [← h] using And.intro hc ht
   · rintro ⟨hc, ht⟩
     exact ⟨_, _, C₀.apply_symm_apply b₀, rfl, hc, ht⟩
+
+open Matrix BoundaryRelation CorrelatedState
+open scoped BigOperators
+
+variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
+
+/-- Full moment response of a square Hankel child on its invertible chart. -/
+noncomputable def squareResponse (a : ℕ → K) (z : Ω → K) (s h : ℕ) (u : Ω → K) :
+    Ω → K :=
+  (evalMatrix z h)ᵀ *ᵥ ((block a s h h)⁻¹ *ᵥ (evalMatrix z h *ᵥ u))
+
+omit [DecidableEq Ω] in
+theorem relation_iff_squareResponse (a : ℕ → K) (z : Ω → K) (s h : ℕ)
+    (hu : IsUnit (block a s h h).det) (u v : Ω → K) :
+    relation a z s h h u v ↔ squareResponse a z s h u = v := by
+  constructor
+  · rintro ⟨x, hx, hv⟩
+    simpa only [squareResponse, ← hx, mulVec_mulVec, nonsing_inv_mul _ hu, one_mulVec] using
+      (show (evalMatrix z h)ᵀ *ᵥ x = v from hv)
+  · intro hv
+    refine ⟨_, ?_, hv⟩
+    rw [mulVec_mulVec, mul_nonsing_inv _ hu, one_mulVec]
+
+/-- Eliminate the first child at an actual even-start square. The second
+child retains its full relation, including any zero-input moment space. -/
+theorem relation_even_target_one_split_iff (a : ℕ → K) (z w : Ω → K) (σ : Ω → Ω)
+    (he : ∀ l, a (2 * l) = a l) (ho : ∀ l, a (2 * l + 1) = ∑ q, w q * z q ^ l)
+    (hi : Function.Injective z) (hσ : ∀ q, z (σ q) = z q ^ 2)
+    (hn : ∀ q, ∃ q', z q' = -z q) (hz : ∀ q, z q ≠ 0) (h2 : (2 : K) ≠ 0)
+    (s k : ℕ) (hu : IsUnit (block a s ((k + 1) / 2) ((k + 1) / 2)).det) :
+    let force := fun v => -diagonal (fun q => w q * z q ^ s) *ᵥ v
+    relation a z (2 * s) k k 0 (target z) ↔ ∃ y, Primitive σ y ∧
+      let v := squareResponse a z s ((k + 1) / 2) (force (alpha z + y))
+      Primitive σ (v - alpha z) ∧ relation a z (s + 1) (k / 2) (k / 2) (force v) (alpha z + y) := by
+  dsimp only
+  rw [relation_even a z w σ he ho hσ, mergeEven_target_iff z w σ hi hσ hn hz h2]
+  constructor
+  · rintro ⟨x, y, hx, hy, h₀, h₁⟩
+    have e := (relation_iff_squareResponse a z _ _ hu _ _).mp h₀
+    exact ⟨y, hy, by simpa only [e, add_sub_cancel_left] using hx, by simpa only [e] using h₁⟩
+  · rintro ⟨y, hy, hv, h₁⟩
+    refine ⟨_, y, hv, hy, (relation_iff_squareResponse a z _ _ hu _ _).mpr ?_, ?_⟩
+    · rw [add_sub_cancel]
+    · simpa only [add_sub_cancel] using h₁
 
 end FunctionFieldLittlewood.TargetPreimage

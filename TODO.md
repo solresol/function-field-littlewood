@@ -23,6 +23,15 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 1 December decision
+
+For each of the two repeat digits in the 30 November collision, determine
+where the first child Hankel determinant is a unit. On that chart use
+`relation_even_target_one_split_iff` to pull back the exact second-child
+input and requested output. At a singular first child retain the full
+relation. Compare the quotient classes along both paths before proposing
+a closed transition.
+
 ## 30 November decision
 
 Retire the four square input domains and zero-input moment spaces as a
