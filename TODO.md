@@ -23,6 +23,15 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 2 December decision
+
+At the two collision endpoints the last second-child query lies on the
+root-3 axis. Pull that input line and its output coset back one digit
+through the *preceding* child relations. Determine what data at the
+original collision distinguish their responses to this common direction.
+Keep nonprimitive constraints on singular first-child charts: C, repeat 1
+passes both primitive output tests with a unique split and still rejects.
+
 ## 1 December decision
 
 For each of the two repeat digits in the 30 November collision, determine

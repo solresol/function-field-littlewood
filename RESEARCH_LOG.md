@@ -1,5 +1,57 @@
 # Research log
 
+## Wednesday, 2 December 2026 (Sydney)
+
+**Auxiliary mathematical progress, exact computation at five.** Does the
+unique normalized split allowed by the first child suffice if we retain
+only the primitive output coordinates of the second? No. At the first
+repeat of the rejected-switch control, the forced input is nonzero, both
+primitive outputs agree, and both nonprimitive outputs are wrong.
+This rules out even checking the full primitive pair on this class of
+unique-split states. The first child there is singular.
+
+Here are the actual second-child queries at both repeats. P and S start
+at the 30 November marginal collision on the projector and swap paths.
+C starts at (126,8), repeats 50 times, then appends (1,0),(0,1).
+Each following digit is (1,1). Strings give four coordinates in root
+order (1,2,3,4). The response column is one representative at the given
+input. Its coset modulo V gives all possible outputs.
+
+| Path, repeat | First Hankel nullity | Input | Required | Response | Basis of V | Accept |
+|---|---:|---|---|---|---|---|
+| P, 1 | 0 | 0430 | 3420 | 0243 | empty | no |
+| P, 2 | 0 | 0030 | 3400 | 3440 | empty | no |
+| S, 1 | 0 | 0000 | 3340 | 0000 | empty | no |
+| S, 2 | 0 | 0040 | 3440 | 0141 | 1103 | yes |
+| C, 1 | 1 | 0330 | 3020 | 0023 | empty | no |
+| C, 2 | 0 | 0120 | 3420 | 4202 | empty | no |
+
+At the final collision repeat both inputs lie on the root-3 axis. P
+misses only root 3. S has the correct root-3 value in every output and
+the full defect is 3(1,1,0,3), an allowed vertical correction. Thus an
+invertible second-child requirement would discard the accepting path.
+
+Method: at parent shift 2s enumerate all 25² pairs of half moments v,y
+of shape (3,a,b,0). Exactly one pair satisfies first-child membership
+(force(y),v) at each row, with force diagonal entries −3zˢ on primitive
+roots and zero elsewhere. Query (force(v),y) on the second relation by
+input pivot elimination and vertical membership. First Hankel nullity
+equals the vertical dimension because evaluation injects on its kernel
+([19 October, Lemma 1](results/2026-10-19-boundary-relation.md)).
+This justifies using the 1 December unit chart on P and S; enumeration
+retains the full relation on C.
+
+Replay: `python3 -m search.repeat_pullback` (0.30 s, standard-library
+Python, exact F₅, no randomness). The independent exterior endpoints
+were rechecked by `python3 -m search.square_marginals` and
+`python3 -m search.separating_suffix`. No uniform transition or proof of
+Δₚ=2N follows. The r=1 comparison remains Adiceam–Badziahin.
+The latest in-tree weekly handoff located remains [21 November](results/2026-11-22-split-lines.md).
+On 2 December we verified [Lai–Sprang v1, Theorem 1.2 and Proposition 2.3](https://arxiv.org/html/2606.00633v1).
+The former covers all odd-characteristic ground fields and irreducible P;
+the latter excludes a divisible polynomial with a strict fractional-part
+improvement at a nonnegative shift for their prime-field series.
+
 ## Tuesday, 1 December 2026 (Sydney)
 
 **Auxiliary mathematical progress (Lean).** Can one eliminate a split at
