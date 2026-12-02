@@ -23,6 +23,14 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 3 December decision
+
+For the two identical-query comparisons on the original collision rectangles,
+extract a tall-child incompatible linear equation on P and the forced split
+on S. Seek a formula in the tall boundary relation that persists under a
+repeat. Retain the wide-child compatibility test: on S the query (3,3400)
+has a unique tall split yet fails jointly. See the 3 December log.
+
 ## 2 December decision
 
 At the two collision endpoints the last second-child query lies on the

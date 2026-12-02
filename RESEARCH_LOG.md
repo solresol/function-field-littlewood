@@ -1,5 +1,55 @@
 # Research log
 
+## Thursday, 3 December 2026 (Sydney)
+
+**Auxiliary mathematical progress.** At the 30 November marginal collision,
+which original rectangles decide the two final root-3 queries?
+For an odd shift 2s+1 and forcing c at root j, Lean's
+`relation_odd_axis_iff` pulls the query back to two rectangular relations
+at s+1. The transported forcings before feedback are c and zⱼc at σj.
+For requested output v the even and odd moments E,O satisfy
+2E(σq)=v(q)+v(−q) and 2z(q)O(σq)=v(q)−v(−q), indexing −q by
+its negated root. These equations and the two coupled memberships suffice.
+The proof uses dyadic stream identities, injective root coordinates closed
+under negation and squaring, and invertibility of 2. It requires no
+nonsingular Hankel block. It extends the zero-input target test to the
+axis and output coset query needed inside the next repeat.
+
+Exact F₅ pullback from the final second square (2s+1,2k+1) to the
+collision at (s,k), with the paths of 2 December. Both original states
+were tested against both recorded queries. Enumerate all 625 choices of
+(E₂,E₃,O₂,O₃), with the two square coordinates of each vector forced.
+Entries count allowed splits on the tall and wide rectangles respectively.
+
+| State | Input at root 3 | Output (1,2,3,4) | Tall | Wide | Common split |
+|---|---:|---|---:|---:|---|
+| P | 3 | 3400 | 0 | 5 | none |
+| P | 4 | 3440 | 0 | 5 | none |
+| S | 3 | 3400 | 1 | 5 | none |
+| S | 4 | 3440 | 1 | 5 | (0,4,2,1) |
+
+Thus tall-child solubility separates the states at *identical* queried
+boundary data. It does not suffice for acceptance even on S. Both queries
+on each state use its own correlated pair of rectangles. A general
+criterion for the tall rejection or for compatibility remains open.
+
+Reproduce with `python3 -m search.odd_axis_collision` (0.37 s, Python
+standard library, no randomness). Each joint decision was checked against
+membership in the recursively constructed square. The same recurrence
+underlies that check. Replayed `python3 -m search.repeat_pullback` for
+the endpoint queries. Guarded pinned Lean 4.35.0
+`lake build FunctionFieldLittlewood.MergeResidual` passed (module 3.1 s).
+A fresh import and `#print axioms` listed propext, Classical.choice,
+Quot.sound. The table is a finite computation outside Lean.
+
+Latest weekly handoff located in-tree: [21 November](results/2026-11-22-split-lines.md),
+with the [13 November detailed review](results/2026-11-06-literature-review.md#13-november-2026-checkpoint).
+Rechecked [Lai–Sprang v1, Theorem 1.2 and Remark 1.3](https://arxiv.org/html/2606.00633v1)
+on 3 December Sydney. Their lower bound applies to every irreducible P
+over every odd-characteristic field. The r=1 series agrees with
+Adiceam–Badziahin. This pullback concerns sharpness for the named series;
+uniform Δₚ=2N and the characteristic-two construction frontier remain unresolved.
+
 ## Wednesday, 2 December 2026 (Sydney)
 
 **Auxiliary mathematical progress, exact computation at five.** Does the

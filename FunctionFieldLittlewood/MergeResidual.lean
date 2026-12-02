@@ -182,4 +182,49 @@ theorem relation_even_target_one_split_iff (a : ℕ → K) (z w : Ω → K) (σ 
     · rw [add_sub_cancel]
     · simpa only [add_sub_cancel] using h₁
 
+/-- Pull a single-root query through an odd shift. Opposite output coordinates
+fix the sum and difference on every square fibre. The two rectangular child
+relations retain all remaining coordinates and share the same half moments. -/
+theorem relation_odd_axis_iff (a : ℕ → K) (z w : Ω → K) (σ neg : Ω → Ω)
+    (he : ∀ l, a (2 * l) = a l) (ho : ∀ l, a (2 * l + 1) = ∑ q, w q * z q ^ l)
+    (hi : Function.Injective z) (hσ : ∀ q, z (σ q) = z q ^ 2)
+    (hn : ∀ q, z (neg q) = -z q) (h2 : (2 : K) ≠ 0)
+    (s m n : ℕ) (j : Ω) (c : K) (v : Ω → K) :
+    relation a z (2 * s + 1) m n (Pi.single j c) v ↔ ∃ odd even,
+      relation a z (s + 1) ((m + 1) / 2) (n / 2)
+        (Pi.single (σ j) c - diagonal (fun q => w q * z q ^ s) *ᵥ even) odd ∧
+      relation a z (s + 1) (m / 2) ((n + 1) / 2)
+        (Pi.single (σ j) (z j * c) - diagonal (fun q => w q * z q ^ (s + 1)) *ᵥ odd) even ∧
+      ∀ q, 2 * even (σ q) = v q + v (neg q) ∧
+        2 * (z q * odd (σ q)) = v q - v (neg q) := by
+  have axis (b : ℕ) : transport z σ b *ᵥ Pi.single j c =
+      Pi.single (σ j) (z j ^ b * c) := by
+    ext q
+    by_cases h : σ j = q
+    · subst q
+      simp [mulVec, dotProduct_single, transport]
+    · simp [mulVec, dotProduct_single, transport, h, Ne.symm h]
+  rw [relation_odd a z w σ he ho hσ]
+  simp only [mergeOdd, axis, pow_zero, one_mul, pow_one]
+  apply exists_congr
+  intro odd
+  apply exists_congr
+  intro even
+  apply and_congr_right
+  intro _
+  apply and_congr_right
+  intro _
+  simp only [funext_iff, Pi.add_apply, transport_transpose_apply, pow_one, pow_zero, one_mul]
+  constructor
+  · intro h q
+    have hs : σ (neg q) = σ q := hi (by rw [hσ, hσ, hn, neg_sq])
+    have hp := h (neg q)
+    rw [hs, hn] at hp
+    constructor
+    · linear_combination h q + hp
+    · linear_combination h q - hp
+  · intro h q
+    apply mul_left_cancel₀ h2
+    linear_combination (h q).1 + (h q).2
+
 end FunctionFieldLittlewood.TargetPreimage
