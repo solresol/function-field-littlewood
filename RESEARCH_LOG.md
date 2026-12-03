@@ -1,5 +1,50 @@
 # Research log
 
+## Friday, 4 December 2026 (Sydney)
+
+**Mathematical progress on auxiliary sharpness, exact over F₅.** Eliminate
+the four unknown primitive moments from the tall rectangle at each 3 December
+collision state, and ask if its root-3 obstruction survives one more repeat.
+Write the query as (c,v₁,v₂,v₃,v₄) and M=Σ z v_z. Each row below gives
+a necessary **and sufficient** tall equation on the entire five-coordinate
+space. Each compatible query has exactly one split, in order E₂,E₃,O₂,O₃.
+
+| state | extra (1,1) digits | tall equation | split for (3,3400) | split for (4,3440) |
+|---|---:|---|---|---|
+| P | 0 | c−M=0 | none | none |
+| P | 1 | c+M=0 | none | none |
+| S | 0 | c+2M=0 | 3042 | 0421 |
+| S | 1 | v₁+3v₂+2v₃+4v₄=0 | 2423 | none |
+
+The same two rejections on P conceal a sign change. On S the new
+equation loses the forcing coordinate entirely and uses a moment functional
+independent of M. In particular, even allowing the coefficients to vary,
+tracking c and M alone cannot decide tall solubility after this repeat:
+at c=0, outputs 0000 and 3100 both have M=0, but only 0000 passes.
+The wide equation still matters for acceptance.
+
+Derivation: at (s,k) use the relation at shift s+1, k+1 rows and k columns.
+Restrict its input to u₁=0, set c=u₄, take O from its output, and solve
+u_z=−3zˢE_z for z=2,3. Adjoin free E₁,E₄ and project by
+v_z=E_(z²)+z O_(z²). The resulting graph has four pivots in the five
+query coordinates at all four endpoints; its projected annihilator gives
+the displayed equation. A second implementation enumerates every tall
+basis combination and both free coordinates and checks the whole graph.
+Both use the same recursively computed rectangles; no dense original
+matrix replay at these enormous shifts is claimed.
+
+Reproduce with `python3 -m search.tall_axis_response` (0.16 s) and the
+previous joint regression `python3 -m search.odd_axis_collision` (0.28 s).
+Python standard library, deterministic, only the two exact prefixes of
+3 December and their (s,k)→(2s,2k+1) successors. No Lean change or
+dependency on Challenge.lean. The latest in-tree weekly handoff located
+was [21 November](results/2026-11-22-split-lines.md), with the detailed
+13 November checkpoint. Rechecked [Lai–Sprang v1, Theorem 1.2](https://arxiv.org/html/2606.00633v1)
+on 4 December Sydney: their lower bound covers every odd-characteristic
+ground field and irreducible P. This finite obstruction concerns attainment
+for their named series. Uniform Δₚ=2N, the separate r=1 comparison and
+the characteristic-two frontier receive no new conclusion here.
+
 ## Thursday, 3 December 2026 (Sydney)
 
 **Auxiliary mathematical progress.** At the 30 November marginal collision,

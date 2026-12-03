@@ -23,6 +23,15 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 4 December decision
+
+The tall axis hyperplane changes chart on S after one repeat. Retire
+compression to c and Σ z v_z. Determine whether its successor covector
+is determined by the previous tall hyperplane and phase, or whether the
+eliminated split map enters: pull the successor annihilator through the
+correlated merge and identify the required child covectors. Keep the
+wide compatibility constraint for any joint acceptance claim.
+
 ## 3 December decision
 
 For the two identical-query comparisons on the original collision rectangles,
