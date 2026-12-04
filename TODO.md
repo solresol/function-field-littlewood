@@ -23,6 +23,16 @@ is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
 
+## 5 December decision
+
+Track the space of matching tall/square annihilator pairs before projecting
+to the tall hyperplane. On the two repeat endpoints the normalized pair is
+unique and the root-1 input coefficients decide whether the external forcing
+disappears. Determine whether the matching-row space itself closes under a
+repeat or requires extra child rows. A general converse to the matching test
+would justify computing the entire successor annihilator this way. Keep
+the independent wide constraint for joint acceptance.
+
 ## 4 December decision
 
 The tall axis hyperplane changes chart on S after one repeat. Retire

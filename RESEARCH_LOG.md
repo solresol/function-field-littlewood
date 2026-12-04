@@ -1,5 +1,57 @@
 # Research log
 
+## Saturday, 5 December 2026 (Sydney)
+
+**Auxiliary mathematical progress.** Can we derive the successor tall equation
+from the original child rectangles and explain why its forcing coefficient
+vanishes on S? For the repeat (s,k) ↦ (2s,2k+1), the tall rectangle at shift
+2s+1 splits into the tall and large square at s+1. In
+`MergeResidual.repeat_tall_three_mode_iff` (namespace `TargetPreimage`),
+opposite input amplitudes x,y travel to their common square root-index as
+x+y and z(x−y). The two children share the inner even/odd moments.
+This equivalence needs the even/odd stream laws and injective root coordinates
+compatible with squaring, and allows singular children.
+
+Write (A,B) and (C,D) for child rows, input first. The Lean theorem
+`mergeOdd_child_covectors` derives a successor row when both child rows
+annihilate their relations and their even/odd feedback terms match the
+pullback of one output functional. At the opposite pair the pulled-back
+coefficients are A₄+2C₄ and A₄−2C₄ over F₅. Cancellation on both free
+primitive inputs forces A₄=C₄=0. At the forcing axis the coefficient is
+A₁+4C₁. These are different conditions.
+
+Solving for *all* matching row pairs and external coefficients simultaneously
+on the two 4 December prefixes gives a one-dimensional solution space each.
+Normalized entries below use root order 1,2,3,4. The last column acts on
+(c,v₁,v₂,v₃,v₄).
+
+| State | Tall (A,B) | Square (C,D) | A₁+4C₁ mod 5 | Successor |
+|---|---|---|---:|---|
+| P | 4430,4040 | 3030,0130 | 1 | 11234 |
+| S | 3140,0010 | 3020,4440 | 0 | 01324 |
+
+Thus both child forcing contributions on S are nonzero and cancel. The
+required child rows also have nonzero primitive input and output coordinates.
+The matching test is sufficient in general. At these two endpoints its
+result spans the full annihilator by comparison with the forward projection
+and basis-combination readback. This comparison shares the recursive child
+matrices. It leaves open whether another projected-state invariant determines
+the same covectors, and whether a compatible wide split exists uniformly.
+
+Reproduce with `python3 -m search.repeat_tall_covectors` (0.18 s, Python
+standard library, deterministic exact linear algebra over F₅, no search
+beyond P and S). Guarded pinned Lean/Lake 4.35.0 built
+`FunctionFieldLittlewood.MergeResidual` (3.0 s for the module); axiom
+readback of all three new public declarations uses only propext, Quot.sound
+and, for the first two, Classical.choice. No reliance on Challenge.lean.
+Latest in-tree weekly handoff located: [21 November](results/2026-11-22-split-lines.md),
+with the 13 November detailed review. Rechecked
+[Lai–Sprang v1, Theorem 1.2](https://arxiv.org/html/2606.00633v1) on
+5 December Sydney. Their lower bound for arbitrary odd-characteristic fields
+and irreducible P is proved. This calculation concerns sharpness for that
+stream; uniform attainment, the separate r=1 comparison and characteristic
+two receive no new conclusion.
+
 ## Friday, 4 December 2026 (Sydney)
 
 **Mathematical progress on auxiliary sharpness, exact over F₅.** Eliminate
