@@ -182,6 +182,14 @@ theorem relation_even_target_one_split_iff (a : ℕ → K) (z w : Ω → K) (σ 
     · rw [add_sub_cancel]
     · simpa only [add_sub_cancel] using h₁
 
+private theorem transport_axis (z : Ω → K) (σ : Ω → Ω) (j : Ω) (c : K) (b : ℕ) : transport z σ b *ᵥ Pi.single j c =
+      Pi.single (σ j) (z j ^ b * c) := by
+    ext q
+    by_cases h : σ j = q
+    · subst q
+      simp [mulVec, dotProduct_single, transport]
+    · simp [mulVec, dotProduct_single, transport, h, Ne.symm h]
+
 /-- Pull a single-root query through an odd shift. Opposite output coordinates
 fix the sum and difference on every square fibre. The two rectangular child
 relations retain all remaining coordinates and share the same half moments. -/
@@ -197,15 +205,8 @@ theorem relation_odd_axis_iff (a : ℕ → K) (z w : Ω → K) (σ neg : Ω → 
         (Pi.single (σ j) (z j * c) - diagonal (fun q => w q * z q ^ (s + 1)) *ᵥ odd) even ∧
       ∀ q, 2 * even (σ q) = v q + v (neg q) ∧
         2 * (z q * odd (σ q)) = v q - v (neg q) := by
-  have axis (b : ℕ) : transport z σ b *ᵥ Pi.single j c =
-      Pi.single (σ j) (z j ^ b * c) := by
-    ext q
-    by_cases h : σ j = q
-    · subst q
-      simp [mulVec, dotProduct_single, transport]
-    · simp [mulVec, dotProduct_single, transport, h, Ne.symm h]
   rw [relation_odd a z w σ he ho hσ]
-  simp only [mergeOdd, axis, pow_zero, one_mul, pow_one]
+  simp only [mergeOdd, transport_axis, pow_zero, one_mul, pow_one]
   apply exists_congr
   intro odd
   apply exists_congr
@@ -226,5 +227,55 @@ theorem relation_odd_axis_iff (a : ℕ → K) (z w : Ω → K) (σ neg : Ω → 
   · intro h q
     apply mul_left_cancel₀ h2
     linear_combination (h q).1 + (h q).2
+
+/-- A repeat sends the tall rectangle to an odd-start rectangle. Its three
+input modes are an axis and an opposite pair. On the common square fibre the
+tall child sees their sum and the square child sees their weighted difference.
+The same inner moments must realize both equations. -/
+theorem repeat_tall_three_mode_iff (a : ℕ → K) (z w : Ω → K) (σ : Ω → Ω)
+    (he : ∀ l, a (2 * l) = a l) (ho : ∀ l, a (2 * l + 1) = ∑ q, w q * z q ^ l)
+    (hi : Function.Injective z) (hσ : ∀ q, z (σ q) = z q ^ 2)
+    (j h l : Ω) (hop : z l = -z h) (s k : ℕ) (c x y : K) (v : Ω → K) :
+    relation a z (2 * s + 1) (2 * k + 2) (2 * k + 1)
+      (Pi.single j c + (Pi.single h x + Pi.single l y)) v ↔ ∃ odd even,
+      relation a z (s + 1) (k + 1) k
+        (Pi.single (σ j) c + Pi.single (σ h) (x + y) -
+          diagonal (fun q => w q * z q ^ s) *ᵥ even) odd ∧
+      relation a z (s + 1) (k + 1) (k + 1)
+        (Pi.single (σ j) (z j * c) + Pi.single (σ h) (z h * (x - y)) -
+          diagonal (fun q => w q * z q ^ (s + 1)) *ᵥ odd) even ∧
+      (transport z σ 1)ᵀ *ᵥ odd + (transport z σ 0)ᵀ *ᵥ even = v := by
+  have hs : σ l = σ h := hi (by rw [hσ, hσ, hop, neg_sq])
+  rw [relation_odd a z w σ he ho hσ]
+  simp only [mergeOdd, mulVec_add, transport_axis, pow_zero, pow_one, one_mul,
+    hs, hop, ← Pi.single_add, mul_sub, neg_mul, ← sub_eq_add_neg,
+    show (2 * k + 2 + 1) / 2 = k + 1 by omega,
+    show (2 * k + 1) / 2 = k by omega,
+    show (2 * k + 2) / 2 = k + 1 by omega]
+
+/-- Transport a pair of annihilating child rows. The two matching identities
+are linear equalities on the inner even and odd moments, respectively. -/
+theorem mergeOdd_child_covectors (z w : Ω → K) (σ : Ω → Ω) (s : ℕ)
+    (R₀ R₁ : Relation K Ω) (A B C D L : (Ω → K) →ₗ[K] K)
+    (h₀ : ∀ u v, R₀ u v → A u + B v = 0)
+    (h₁ : ∀ u v, R₁ u v → C u + D v = 0)
+    (even_match : ∀ e, D e - A (diagonal (fun q => w q * z q ^ s) *ᵥ e) =
+      L ((transport z σ 0)ᵀ *ᵥ e))
+    (odd_match : ∀ o, B o - C (diagonal (fun q => w q * z q ^ (s + 1)) *ᵥ o) =
+      L ((transport z σ 1)ᵀ *ᵥ o))
+    {u v} (h : mergeOdd z w σ s R₀ R₁ u v) :
+    A (transport z σ 0 *ᵥ u) + C (transport z σ 1 *ᵥ u) + L v = 0 := by
+  obtain ⟨o, e, h₀', h₁', rfl⟩ := h
+  have p := h₀ _ _ h₀'
+  have q := h₁ _ _ h₁'
+  rw [map_sub] at p q
+  rw [map_add, ← even_match, ← odd_match]
+  linear_combination p + q
+
+/-- The split-dependent part of a pair of child covectors pulled back to the
+opposite inputs. Coefficients are read on their common square fibre. -/
+theorem repeat_pair_covector (z A B x y : K) :
+    A * (x + y) + B * (z * (x - y)) =
+      (A + z * B) * x + (A - z * B) * y := by ring
 
 end FunctionFieldLittlewood.TargetPreimage

@@ -6,11 +6,10 @@ Retire deterministic repeat updates from the current tall hyperplane and
 phase alone, even on the two published paths (see the 6 December log).
 Compare the two depth-six predecessors directly: pull the separating
 successor query (0,1,4,0,0) back through both correlated children and test
-which child covectors distinguish it. The next formal lemma should express
-a projected query annihilator as a pullback lying in the span of the two
-child annihilators pulled back by the actual parity maps. This would give
-a checkable dual certificate for each proposed successor obstruction.
-Reconcile Saturday’s unavailable transport result before implementing.
+which child covectors distinguish it. Apply Saturday’s sufficient matching
+test to verify candidate rows. The remaining formal step is its converse:
+show that every projected query annihilator pulls back into the span of
+the two child annihilators under the actual parity maps.
 
 ## Review weekly human literature findings before choosing research
 
@@ -34,6 +33,16 @@ limitation rather than claiming no progress elsewhere. This requirement alone
 is not evidence that a literature check occurred. Do not contact authors, change
 dependencies or broaden the research target without authorization. This section
 does not enable or modify any schedule.
+
+## 5 December decision
+
+Track the space of matching tall/square annihilator pairs before projecting
+to the tall hyperplane. On the two repeat endpoints the normalized pair is
+unique and the root-1 input coefficients decide whether the external forcing
+disappears. Determine whether the matching-row space itself closes under a
+repeat or requires extra child rows. A general converse to the matching test
+would justify computing the entire successor annihilator this way. Keep
+the independent wide constraint for joint acceptance.
 
 ## 4 December decision
 
