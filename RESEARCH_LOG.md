@@ -1,5 +1,48 @@
 # Research log
 
+## Sunday, 6 December 2026 (Sydney)
+
+**Auxiliary mathematical result over F₅.** The complete tall compatibility
+hyperplane and both residues (s,k) modulo 8 together fail to determine even
+the next tall hyperplane under a repeat. On the two reachable paths P and S
+from `search.tall_axis_response.run`, take six extra repeats after its depth
+zero. Both states have residues (0,7) and normalized query annihilator
+(0,1,3,2,4) in the order (c,v₁,v₂,v₃,v₄). One further repeat gives
+(0,1,1,4,4) on P and (0,1,3,2,4) on S. Thus the successor query
+(0,1,4,0,0) passes on P and fails on S (dot products 0 and 3).
+This strengthens Friday’s exclusion of compression to c and Σ z v_z:
+even retaining the whole current query hyperplane loses information.
+At depth six, forcing query (1,0,0,0,0) has primitive splits
+(3,1,2,1) and (4,3,1,1) respectively. This distinguishes the histories;
+sufficiency of the split graph remains unresolved. All claims concern the
+tall child. Joint acceptance still requires the wide child.
+
+Reproduce from Friday’s published tree using its two exact endpoint seeds:
+in `search/tall_axis_response.py:run` evaluate `response(engine,s,k)` at
+depths 6 and 7 by iterating (s,k) ↦ (2s,2k+1). Its graph readback checks
+linear elimination against enumeration on the same recursive rectangles.
+In a separate deterministic scan of depths 0 through 39 inclusive on each
+path, all 80 keys (s mod 8,k mod 8,full split graph) were distinct, so that
+scan cannot test sufficiency of those keys. Python standard library,
+exact arithmetic, no random seed, about one second. Reran
+`python3 -m search.tall_axis_response` and
+`python3 -m search.odd_axis_collision` (0.17 and 0.26 seconds).
+Neither a dense replay at these shifts nor a new Lean theorem is claimed.
+
+Weekly synthesis: the published work takes a marginal collision through
+coupled rectangle membership to explicit tall equations. The two identical
+current hyperplanes above rule out a deterministic update using that
+observable and phase. This narrows a proof strategy for uniform Δₚ=2N;
+it gives no new attainment or uniform bound. The r=1 comparison and the
+characteristic-two construction target are unchanged. The latest in-tree
+weekly human-literature handoff found was 21 November, with a detailed
+13 November checkpoint. [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1)
+was rechecked 6 December Sydney: their theorem covers every irreducible P
+over any odd-characteristic ground field. No fresh characteristic-two
+frontier claim is made. Saturday’s reported local transport commit
+`9d504d3` was unavailable from origin by exact hash; this synthesis covers
+published work and the checks above. Priority relative to Saturday is unknown.
+
 ## Friday, 4 December 2026 (Sydney)
 
 **Mathematical progress on auxiliary sharpness, exact over F₅.** Eliminate

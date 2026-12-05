@@ -1,5 +1,17 @@
 # Research roadmap
 
+## 6 December decision
+
+Retire deterministic repeat updates from the current tall hyperplane and
+phase alone, even on the two published paths (see the 6 December log).
+Compare the two depth-six predecessors directly: pull the separating
+successor query (0,1,4,0,0) back through both correlated children and test
+which child covectors distinguish it. The next formal lemma should express
+a projected query annihilator as a pullback lying in the span of the two
+child annihilators pulled back by the actual parity maps. This would give
+a checkable dual certificate for each proposed successor obstruction.
+Reconcile Saturday’s unavailable transport result before implementing.
+
 ## Review weekly human literature findings before choosing research
 
 Before choosing research on each run, review the latest findings from the
