@@ -1,5 +1,22 @@
 # Research roadmap
 
+## 7 December decision
+
+Retire repeat updates from even the entire tall split graph and phase.
+The two size-eight seeds have the same tall graph and give different
+decisions after one repeat. At Sunday's depth-six collision the separating
+query detects square singularity. General tall queries on each of these
+charts distinguish every line in the square completion pencil.
+[Derivation and direct readback](results/2026-12-07-repeat-square-line.md)
+
+Next impose the wide child's affine split constraint *before* projecting
+the tall solutions to the square quotient. On the 3 December tall-pass,
+joint-fail and joint-pass queries, determine whether the feasible class
+set is empty or misses the actual square line. The next formal lemma is
+the dual converse to matched-row sufficiency proved on paper in the
+linked calculation. Factor a projected query functional through the two quotient maps by their common kernel, allowing
+singular children and a nonunique covector pair.
+
 ## 6 December decision
 
 Retire deterministic repeat updates from the current tall hyperplane and

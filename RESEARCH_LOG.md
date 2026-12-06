@@ -1,5 +1,24 @@
 # Research log
 
+## Monday, 7 December 2026 (Sydney)
+
+**Mathematical progress on auxiliary sharpness.** At the two original F₅
+size-eight seeds the full tall split graph, phase and exact size agree.
+One repeat sends them to different tall query hyperplanes. Writing M=Σzv_z,
+the omitted square sibling selects c+2M=0 at q=62 and c+4M=0 at q=126.
+For query (1,2,0,0,0), direct original-root Hankel readback gives a solution
+at shift 127 and a dual contradiction at 255. The common map
+(c,M) ↦ (3c+2M,4c+3M) explains how each square line selects its hyperplane.
+
+At Sunday's depth-six P and S, query (0,1,4,0,0) requires the vertical
+square line on both paths. Only P has it. The same test works when c=0
+and v₁−v₄=−(v₂−v₃) is nonzero.
+Both matched covector pairs and the independent exterior recurrence check
+the child data. A quotient-space argument proves an ordinary converse to
+the matched-row test, including singular children. Joint compatibility with the wide split remains open.
+Exact ranges, proofs, reproduction, literature limits and scope are in
+the [square-line calculation](results/2026-12-07-repeat-square-line.md).
+
 ## Sunday, 6 December 2026 (Sydney)
 
 **Auxiliary mathematical result over F₅.** The complete tall compatibility

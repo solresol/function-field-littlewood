@@ -141,18 +141,25 @@ def residual(form, N):
 
 def check_form(form, N, q, k, component, p):
     """Compare the whole annihilator plane with original-root-sum relations."""
-    from search.terminal_boundary_relation import BoundaryRelations, null
+    from search.terminal_boundary_relation import BoundaryRelations
     E = BoundaryRelations(p)
     assert E.N == N
     d, i, j = component
     direct, invisible = E.direct(q+1+d, k+i, k+j)
     assert not invisible
+    check_boundary_plane(form, direct, E.roots, p)
+
+
+def check_boundary_plane(form, plane, roots, p):
+    """Compare an exterior annihilator with a relation in root coordinates."""
+    from search.terminal_boundary_relation import null
+    N = len(roots)
     basis = []
-    for v in direct:
-        f = [sum(pow(z, a, p)*v[ell] for ell, z in enumerate(E.roots)) % p
+    for v in plane:
+        f = [sum(pow(z, a, p)*v[ell] for ell, z in enumerate(roots)) % p
              for a in range(N)]
         s = [sum(pow(z, (-a) % N, p)*v[N+ell]
-                 for ell, z in enumerate(E.roots))*pow(N, -1, p) % p for a in range(N)]
+                 for ell, z in enumerate(roots))*pow(N, -1, p) % p for a in range(N)]
         basis.append(f+s)
     expected = {mask: x % p for mask, x in rows_form(null(basis, 2*N, p)).items() if x % p}
     actual = {mask: x % p for mask, x in form.items() if x % p}
