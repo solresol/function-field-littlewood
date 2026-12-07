@@ -1,5 +1,82 @@
 # Research log
 
+## Tuesday, 8 December 2026 (Sydney)
+
+**Auxiliary mathematical progress.** The 3 December rejection on S with
+forcing 3 and output 3400 survives the wide-child test as a feasible square
+class. That class misses the actual square line. With forcing 4 and output
+3440 the wide child selects a class on the line. On P both queries already
+have empty class sets before imposing the wide child.
+
+The exact calculation uses the same two reachable states as 3 December.
+Write the outer query as `(c,v₁,v₂,v₃,v₄)` with forcing at root 3. The
+square at shift `2s+1` splits into tall and wide rectangles at `s+1`.
+At these particular endpoints `s` and `k` are odd. The tall rectangle
+therefore has an **even** start `2b=s+1`. Its children are the large
+square at `b` and a tall rectangle at `b+1`. Let T be the tall rectangle
+at `b`, obtained by deleting the large square's last column. Relax the
+square from its actual line in T^ω/T to the whole plane. In the echelon
+remainder modulo T, take the input and output at root 1 as plane coordinates.
+
+Imposing the outer wide child on the common split gives the following
+whole query domains and their unique classes over F₅. Each row allows
+all values of its displayed parameters.
+
+| Path | Feasible query | Forced class | Actual square line |
+|---|---|---|---|
+| P | (c,a,c+2a,3a,c+4a) | (c,2c+a) | span(1,3) |
+| S | (c,a,d,4c+2a+3d,2a+d) | (c,c+4a+d) | span(1,0) |
+
+For both named queries on S the classes before imposing the wide
+child are all `(c,y)`, y∈F₅. Afterward they are respectively (3,4)
+and (4,0). The former selects span(1,3), the latter span(1,0).
+As a direct rejection certificate on the actual odd parent, take tall
+and wide annihilators `(0112,1233)` and `(0414,1414)` in root order
+1,2,3,4, input first. Both inner moment identities hold with output
+row 1400. Their forcing coefficient is 4, giving the normalized query
+row `4c+v₁+4v₂`. It evaluates to 1 on the rejected query and to 0
+on the accepted one. The common split (0,4,2,1) verifies acceptance.
+
+**Lean proof.** For actual odd-start Hankel rectangles satisfying the
+two stream recurrences and the squaring law `z(σq)=z(q)²`,
+`relation_odd_projected_covectors_iff` proves that every row vanishing
+on a linearly parametrized parent relation is a sum of matched child
+rows with an output multiplier. Factor through the two child quotient
+maps and the output error, then evaluate separately on the external
+parameter and the independent inner even and odd moments. No rank
+hypothesis enters. `no_odd_query_lift_iff_matched_separator` proves a
+pointwise consequence. After restricting the common split to a linear
+subspace W, a query has no lift exactly when some matched query row takes
+value 1 there. W may be the preimage of the wide relation. This gives a
+complete rejection criterion even with singular children and nonunique row
+pairs. The specific F₅ rows and domains above were verified in Python.
+[Lean source](FunctionFieldLittlewood/ProjectedCovectors.lean)
+
+**Reproduction.** `python3 -m search.wide_square_classes` (3.6 s,
+Python 3.12.14, standard library) eliminates the 21 coordinates of query
+and inner/outer moments by exact arithmetic. It checks both projected
+spaces by rebuilding the two merges for every one of the six square
+lines with the other children fixed. Only the specified actual line
+on each path is asserted to occur. A separate exterior recurrence in
+periodic forcing/residue coordinates checks the child spaces, seeded
+from the series through indices 144 and 80 inclusive. Paths P and S
+start at (126,8) and (62,8). With R=(1,1), D=(0,1), and Z=(0,0),
+their words are R⁵⁰ R D R R D and R⁶⁸ Z D D R R D. The prior primal
+enumeration `python3 -m search.odd_axis_collision` (0.30 s) rechecks
+both queries on each path. There is no random sampling or dense replay
+at the large endpoint shifts. [Class calculation](search/wide_square_classes.py)
+
+Guarded pinned `lake build` passed with Lean/Lake 4.35.0 and mathlib
+`56a00585`. Fresh `#print axioms` for both theorems listed only
+propext, Classical.choice and Quot.sound. The existing `Challenge.lean:37`
+placeholder is outside those proofs. The latest in-tree weekly literature
+handoff located was 21 November, with the detailed 13 November checkpoint.
+Rechecked Lai–Sprang v1 (30 May 2026), Theorem 1.2 and Remark 1.3, on
+8 December Sydney. They prove the positive lower bound for every irreducible
+P over any odd-characteristic field and identify the r=1 comparison. Uniform
+attainment Δₚ=2N and the characteristic-two frontier remain undecided here.
+[Weekly handoff](results/2026-11-22-split-lines.md) · [Lai–Sprang v1](https://arxiv.org/html/2606.00633v1)
+
 ## Monday, 7 December 2026 (Sydney)
 
 **Mathematical progress on auxiliary sharpness.** At the two original F₅

@@ -1,5 +1,21 @@
 # Research roadmap
 
+## 8 December decision
+
+The matched-row converse and normalized rejection criterion for an odd
+merge are now kernel-checked. On the original P and S query domains the
+wide restriction leaves exactly one square class per feasible query.
+On S it selects different square lines for the joint-fail and joint-pass
+queries. [Domains, equations and proof](RESEARCH_LOG.md#tuesday-8-december-2026-sydney)
+
+Determine when this uniqueness survives a repeat. Set the external query
+to zero, relax the relevant square to T^ω, and project the remaining
+wide-compatible splits to T^ω/T. The image is exactly the direction space
+of each nonempty class fibre. Find a reachable state with a nonzero image,
+or prove a structural condition on the two parity children that kills it.
+Track the domain of feasible queries separately. A unique class decides
+acceptance only after comparison with the actual square line.
+
 ## 7 December decision
 
 Retire repeat updates from even the entire tall split graph and phase.
