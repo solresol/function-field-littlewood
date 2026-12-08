@@ -1,5 +1,30 @@
 # Research log
 
+## Wednesday, 9 December 2026 (Sydney)
+
+**Mathematical progress on auxiliary sharpness.** After a (1,1) repeat,
+every feasible query has exactly one class in the relaxed inner square
+plane, over every odd prime field. Unwinding the two parity splits
+identifies the relaxation with deletion of the last outer Hankel row.
+The remaining consecutive rows and all root moments determine the full
+coefficient vector by Lai–Sprang Proposition 2.3. The class coordinates
+are the penultimate coefficient and the omitted-row residual. Acceptance
+requires a feasible query with residual zero.
+
+The (0,1) digit instead deletes row n−3. At start and size 11, a
+zero-moment vector supported in its Hankel output only at row 8 gives
+multiple classes in characteristics 3 and 5. Three integer minors and
+the degree bound exclude every other odd prime at this state. More
+generally, ambiguity occurs exactly when every adjoint square solution
+has coefficient zero at the deleted row index. The proof gives the
+feasible domain in both cases.
+
+Direct root-sum systems checked the whole F₅ query/class graph at
+both digits from the same predecessor and at two singular repeats.
+These are ordinary proofs and exact certificates. The uniform Δₚ=2N
+target and characteristic-two construction remain unresolved by this work.
+[Derivation, input ranges, source dates and commands](results/2026-12-09-punctured-square.md)
+
 ## Tuesday, 8 December 2026 (Sydney)
 
 **Auxiliary mathematical progress.** The 3 December rejection on S with

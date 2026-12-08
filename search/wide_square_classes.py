@@ -29,8 +29,13 @@ def child_input(u, other, power, parity):
 
 
 def class_relation(s, base_tall, inner_tall, wide=None):
-    """Project to (query, square point modulo base_tall), keeping the common split."""
+    """For odd k, keep the common split and project to (query, square class).
+
+    The outer square starts at 2s+1. Inside its tall child at s+1 the
+    square carries the even columns, hence has row parity (s+1) % 2.
+    """
     b = (s+1)//2
+    square_parity = (s+1) % 2
     inner_rows = null(inner_tall, 8, 5)
     wide_rows = null(wide, 8, 5) if wide is not None else []
 
@@ -40,8 +45,8 @@ def class_relation(s, base_tall, inner_tall, wide=None):
         u = [0, 0, c, 0]
         tall_u = child_input(u, even, s, 0)
         wide_point = child_input(u, odd, s+1, 1) + even
-        square = child_input(tall_u, inner_odd, b, 0) + inner_even
-        other = child_input(tall_u, inner_even, b, 1) + inner_odd
+        square = child_input(tall_u, inner_odd, b + square_parity, square_parity) + inner_even
+        other = child_input(tall_u, inner_even, b, 1 - square_parity) + inner_odd
         equations = [a-d for a, d in zip(moments(even, odd), wanted)]
         equations += [a-d for a, d in zip(moments(inner_even, inner_odd), odd)]
         equations += [dot(row, other) for row in inner_rows]

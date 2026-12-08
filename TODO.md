@@ -1,5 +1,24 @@
 # Research roadmap
 
+## 9 December decision
+
+Close the multiple-class search after a repeat. For every odd prime the
+relaxation deletes the final parent equation, so the outer wide relation
+is the feasible domain and each feasible query has a unique class.
+The adjacent (0,1) digit deletes an interior row. At start and size 11
+the fibre has positive dimension exactly at 3 and 5.
+[Proof and certificates](results/2026-12-09-punctured-square.md)
+
+Next target the missing scalar on the feasible domain. For the terminal
+query (0,e₁), a repeat's residual equals the root-1 forcing amplitude
+of any adjoint square solution normalized to have final coefficient 1.
+Pull this normalization through the two parity children on a known
+accepting path and a rejecting control. Test whether an inherited child
+equation forces that amplitude to vanish whenever the target is feasible.
+For Lean, prove the deleted-row pairing identity for symmetric Hankel
+blocks. Together with wide-preimage uniqueness it gives a one-row
+acceptance test even for singular squares.
+
 ## 8 December decision
 
 The matched-row converse and normalized rejection criterion for an odd
