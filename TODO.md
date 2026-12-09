@@ -1,5 +1,21 @@
 # Research roadmap
 
+## 10 December decision
+
+Retire terminal cancellation at a repeat. The odd-size square at even shift
+rejects, and a feasible terminal preimage has nonzero residual and nonzero last
+coefficient. A reachable F₅ repeat has residual 4 with all five pairs of
+child forcing amplitudes of sum 3. More generally one polynomial from a
+feasible root decides every root-axis query of the even-shift wide window
+by its first quotient filter. [Theorems and controls](results/2026-12-10-parity-residual.md)
+
+Next test what the impulse predicts for the actual forced query in a child
+of an **odd-shift** accepting parent and its rejecting switch. Keep nonzero
+forcing and the shared split. The one-row theorem covers zero forcing and
+unit moments. Derive the correction for a forced query, or find equal
+impulse data with different forced responses. The r=1 comparison and characteristic-two screening
+criteria continue to apply.
+
 ## 9 December decision
 
 Close the multiple-class search after a repeat. For every odd prime the

@@ -1,5 +1,26 @@
 # Research log
 
+## Thursday, 10 December 2026 (Sydney)
+
+**Mathematical progress on auxiliary sharpness.** A feasible external
+terminal query at the 9 December repeat has nonzero residual because
+its shift is even and its square size odd. At the reachable F₅ repeat
+(start 2005, size 259) the residual is 4 in the normalized stream. Either
+parity child's root-1 forcing can vanish separately, and their sum is 3.
+
+For an even shift and 2k retained rows, all feasible single-root
+preimages P_z give the same polynomial (X−z)P_z/ρ_z. Dividing it by
+X−w and testing the first row now decides feasibility at *every* N-th root w.
+A feasible negative-root query fixes both child amplitudes of a normalized
+adjoint. An infeasible one permits every pair with the prescribed sum.
+The new Lean results include the deleted-row pairing, the full adjoint
+value criterion and the single-row equivalence. Direct checks include
+both types of split, a two-root F₅ window and an odd-shift accepting control.
+
+The remaining question is transport of actual forced child queries into an
+odd-shift accepting parent. Uniform Δₚ=2N and a characteristic-two
+construction remain unresolved. [Proofs, hypotheses, input ranges and verification](results/2026-12-10-parity-residual.md)
+
 ## Wednesday, 9 December 2026 (Sydney)
 
 **Mathematical progress on auxiliary sharpness.** After a (1,1) repeat,

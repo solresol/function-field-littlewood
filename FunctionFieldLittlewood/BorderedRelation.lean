@@ -64,9 +64,10 @@ theorem wide_preimage_unique (a : ℕ → K) (z : Ω → K) (t k : ℕ)
   exact sub_eq_zero.mp (hn (x - y) (by rw [mulVec_sub, ha, sub_self])
     (by rw [mulVec_sub, hv, sub_self]))
 
-private theorem dual_apply (φ : (Fin k → K) →ₗ[K] K) (x : Fin k → K) :
+private theorem dual_apply {I : Type*} [Fintype I] [DecidableEq I]
+    (φ : (I → K) →ₗ[K] K) (x : I → K) :
     φ x = (fun i => φ (Pi.single i 1)) ⬝ᵥ x := by
-  conv_lhs => rw [← LinearMap.sum_single_apply (fun _ : Fin k => K) x]
+  conv_lhs => rw [← LinearMap.sum_single_apply (fun _ : I => K) x]
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -193,6 +194,147 @@ def defect (a : ℕ → K) (z : Ω → K) (t k : ℕ)
   (block a t (k + 1) (k + 1) *ᵥ x) (Fin.last k) -
     (evalMatrix z (k + 1) *ᵥ u) (Fin.last k)
 
+/-- Pair the sole omitted row with any solution of the adjoint square.
+The coefficient at that index can vanish for an interior deletion. -/
+theorem deleted_row_pairing (a : ℕ → K) (z : Ω → K) (t n : ℕ) (J : Fin n)
+    (x y : Fin n → K) (u α : Ω → K)
+    (hx : ∀ i ≠ J, (block a t n n *ᵥ x) i = (evalMatrix z n *ᵥ u) i)
+    (hy : block a t n n *ᵥ y = evalMatrix z n *ᵥ α) :
+    y J * ((block a t n n *ᵥ x) J - (evalMatrix z n *ᵥ u) J) =
+      α ⬝ᵥ ((evalMatrix z n)ᵀ *ᵥ x) - u ⬝ᵥ ((evalMatrix z n)ᵀ *ᵥ y) := by
+  let A := block a t n n
+  let U := evalMatrix z n
+  have hsym : Aᵀ = A := by ext i j; simp [A, block, Nat.add_right_comm]
+  have hrow : A *ᵥ x - U *ᵥ u = Pi.single J ((A *ᵥ x) J - (U *ᵥ u) J) := by
+    ext i
+    by_cases hi : i = J
+    · subst i; simp
+    · simp [hi, hx i hi, A, U]
+  calc
+    _ = y ⬝ᵥ (A *ᵥ x - U *ᵥ u) := by rw [hrow, dotProduct_single]
+    _ = x ⬝ᵥ (U *ᵥ α) - y ⬝ᵥ (U *ᵥ u) := by
+      rw [dotProduct_sub, ← dotProduct_transpose_mulVec A x y, hsym, hy]
+    _ = _ := by rw [dotProduct_transpose_mulVec U, dotProduct_transpose_mulVec U]
+
+/-- A zero-input moment query is wide-feasible exactly when it annihilates
+the forcing of every tall adjoint at the same start. -/
+theorem wide_zero_iff_tall_forcing (a : ℕ → K) (z : Ω → K) (t k : ℕ) (v : Ω → K) :
+    (0, v) ∈ space a z t k (k + 1) ↔
+      ∀ (y : Fin k → K) (α : Ω → K),
+        block a t (k + 1) k *ᵥ y = evalMatrix z (k + 1) *ᵥ α → α ⬝ᵥ v = 0 := by
+  classical
+  let A := block a t k (k + 1)
+  let U := evalMatrix z (k + 1)
+  have ht : Aᵀ = block a t (k + 1) k := by ext i j; simp [A, block, Nat.add_right_comm]
+  constructor
+  · rintro ⟨x, hx, rfl⟩ y α hy
+    rw [dotProduct_transpose_mulVec, ← hy, ← ht, dotProduct_transpose_mulVec]
+    change y ⬝ᵥ (block a t k (k + 1) *ᵥ x) = 0
+    rw [hx, mulVec_zero, dotProduct_zero]
+  · intro annihilates
+    let C := A.mulVecLin.prod Uᵀ.mulVecLin
+    have hm : (0, v) ∈ LinearMap.range C := by
+      apply (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff _ _).mp
+      intro φ hφ
+      obtain ⟨⟨f, g⟩, rfl⟩ := (Module.dualProdDualEquivDual K _ _).surjective φ
+      let l := fun j => f (Pi.single j 1)
+      let α := fun q => g (Pi.single q 1)
+      rw [Submodule.mem_dualAnnihilator] at hφ
+      have hy : block a t (k + 1) k *ᵥ (-l) = U *ᵥ α := by
+        ext i
+        have h := hφ (C (Pi.single i 1)) ⟨_, rfl⟩
+        change f (A *ᵥ Pi.single i 1) + g (Uᵀ *ᵥ Pi.single i 1) = 0 at h
+        rw [dual_apply f, dual_apply g, mulVec_single_one, mulVec_single_one] at h
+        change l ⬝ᵥ A.col i + α ⬝ᵥ Uᵀ.col i = 0 at h
+        rw [mulVec_neg, ← ht, Pi.neg_apply]
+        rw [dotProduct_comm l, dotProduct_comm α] at h
+        exact neg_eq_iff_add_eq_zero.mpr h
+      change f 0 + g v = 0
+      rw [map_zero, zero_add, dual_apply g]
+      exact annihilates (-l) α hy
+    obtain ⟨x, hx⟩ := hm
+    refine ⟨x, ?_, congrArg Prod.snd hx⟩
+    rw [mulVec_zero]
+    exact congrArg Prod.fst hx
+
+/-- The transpose of the injective wide stack can represent the omitted row.
+Its two multipliers give a square adjoint with final coefficient one. -/
+theorem normalized_adjoint_exists (a : ℕ → K) (z : Ω → K) (t k : ℕ)
+    (hn : NoInvisible a z t k) :
+    ∃ (y : Fin (k + 1) → K) (α : Ω → K), y (Fin.last k) = 1 ∧
+      block a t (k + 1) (k + 1) *ᵥ y = evalMatrix z (k + 1) *ᵥ α := by
+  classical
+  let A := block a t k (k + 1)
+  let U := evalMatrix z (k + 1)
+  let stack := A.mulVecLin.prod Uᵀ.mulVecLin
+  have hinj : Function.Injective stack := fun x y h =>
+    wide_preimage_unique a z t k hn x y (congrArg Prod.fst h) (congrArg Prod.snd h)
+  let b : Fin (k + 1) → K := fun i => a (t + i.val + k)
+  obtain ⟨φ, hφ⟩ := LinearMap.dualMap_surjective_of_injective hinj (dotProductBilin K K b)
+  obtain ⟨⟨f, g⟩, rfl⟩ := (Module.dualProdDualEquivDual K _ _).surjective φ
+  let l := fun j => f (Pi.single j 1)
+  let α := fun q => g (Pi.single q 1)
+  refine ⟨Fin.snoc (-l) 1, α, by simp, ?_⟩
+  ext i
+  have h := LinearMap.congr_fun hφ (Pi.single i 1)
+  change f (A *ᵥ Pi.single i 1) + g (Uᵀ *ᵥ Pi.single i 1) = b ⬝ᵥ Pi.single i 1 at h
+  rw [dual_apply f, dual_apply g, mulVec_single_one, mulVec_single_one,
+    dotProduct_single_one] at h
+  have ht : l ⬝ᵥ A.col i = (block a t (k + 1) k *ᵥ l) i := by
+    simp [l, A, mulVec, dotProduct, Matrix.col, block, Nat.add_right_comm, mul_comm]
+  have hu : α ⬝ᵥ Uᵀ.col i = (U *ᵥ α) i := dotProduct_comm _ _
+  change l ⬝ᵥ A.col i + α ⬝ᵥ Uᵀ.col i = b i at h
+  rw [ht, hu] at h
+  rw [block_snoc, mulVec_neg, Pi.neg_apply, mul_one]
+  change -(block a t (k + 1) k *ᵥ l) i + b i = (U *ᵥ α) i
+  linear_combination -h
+
+/-- A normalized adjoint reads the omitted final equation on the feasible domain. -/
+theorem defect_eq_adjoint_pairing (a : ℕ → K) (z : Ω → K) (t k : ℕ)
+    (x y : Fin (k + 1) → K) (u α : Ω → K)
+    (hx : block a t k (k + 1) *ᵥ x = evalMatrix z k *ᵥ u)
+    (hy : block a t (k + 1) (k + 1) *ᵥ y = evalMatrix z (k + 1) *ᵥ α)
+    (h1 : y (Fin.last k) = 1) :
+    defect a z t k x u = α ⬝ᵥ ((evalMatrix z (k + 1))ᵀ *ᵥ x) -
+      u ⬝ᵥ ((evalMatrix z (k + 1))ᵀ *ᵥ y) := by
+  apply (one_mul _).symm.trans
+  rw [← h1]
+  apply deleted_row_pairing _ _ _ _ _ _ _ _ _ _ hy
+  intro i
+  exact Fin.lastCases (fun h => (h rfl).elim) (fun j _ => congrFun hx j) i
+
+/-- All normalized adjoints give the same value on a feasible moment query.
+Off the feasible domain their values range over the entire field. -/
+theorem normalized_adjoint_value_iff (a : ℕ → K) (z : Ω → K) (t k : ℕ)
+    (hn : NoInvisible a z t k) (v : Ω → K) (c : K) :
+    (∃ (y : Fin (k + 1) → K) (α : Ω → K), y (Fin.last k) = 1 ∧
+      block a t (k + 1) (k + 1) *ᵥ y = evalMatrix z (k + 1) *ᵥ α ∧ α ⬝ᵥ v = c) ↔
+    ∀ x, block a t k (k + 1) *ᵥ x = 0 → (evalMatrix z (k + 1))ᵀ *ᵥ x = v →
+      defect a z t k x 0 = c := by
+  constructor
+  · rintro ⟨y, α, h1, hy, hc⟩ x hx hv
+    simpa [hv, hc] using defect_eq_adjoint_pairing a z t k x y 0 α
+      (hx.trans (mulVec_zero _).symm) hy h1
+  · intro values
+    obtain ⟨y, α, h1, hy⟩ := normalized_adjoint_exists a z t k hn
+    by_cases hw : (0, v) ∈ space a z t k (k + 1)
+    · obtain ⟨x, hx, hv⟩ := hw
+      have h := defect_eq_adjoint_pairing a z t k x y 0 α hx hy h1
+      rw [mulVec_zero] at hx
+      exact ⟨y, α, h1, hy, by simpa [hv, values x hx hv] using h.symm⟩
+    · rw [wide_zero_iff_tall_forcing] at hw
+      push Not at hw
+      obtain ⟨l, β, hl, hβ⟩ := hw
+      let d := (c - α ⬝ᵥ v) / (β ⬝ᵥ v)
+      refine ⟨y + d • Fin.snoc l 0, α + d • β, by simp [h1], ?_, ?_⟩
+      · have hpad : block a t (k + 1) (k + 1) *ᵥ Fin.snoc l 0 =
+            evalMatrix z (k + 1) *ᵥ β := by
+          ext i
+          simpa [block_snoc] using congrFun hl i
+        simp [mulVec_add, mulVec_smul, hy, hpad]
+      · rw [add_dotProduct, smul_dotProduct, smul_eq_mul, div_mul_cancel₀ _ hβ]
+        ring
+
 theorem defect_pad (a : ℕ → K) (z : Ω → K) (t k : ℕ)
     (x : Fin k → K) (u : Ω → K) :
     defect a z t k (Fin.snoc x 0) u =
@@ -217,6 +359,24 @@ theorem large_of_defect_zero (a : ℕ → K) (z : Ω → K) (t k : ℕ)
   ext i
   refine Fin.lastCases ?_ (fun j => congrFun hx j) i
   exact sub_eq_zero.mp hd
+
+/-- On the feasible wide domain, one boundary pairing decides square membership. -/
+theorem large_iff_adjoint_pairing (a : ℕ → K) (z : Ω → K) (t k : ℕ)
+    (u v α : Ω → K) (y : Fin (k + 1) → K)
+    (hw : (u, v) ∈ space a z t k (k + 1))
+    (hy : block a t (k + 1) (k + 1) *ᵥ y = evalMatrix z (k + 1) *ᵥ α)
+    (h1 : y (Fin.last k) = 1) :
+    (u, v) ∈ space a z t (k + 1) (k + 1) ↔
+      α ⬝ᵥ v = u ⬝ᵥ ((evalMatrix z (k + 1))ᵀ *ᵥ y) := by
+  constructor
+  · rintro ⟨x, hx, hv⟩
+    have pairing := deleted_row_pairing a z t (k + 1) (Fin.last k) x y u α
+      (fun i _ => congrFun hx i) hy
+    simpa [hx, hv, sub_eq_zero] using pairing.symm
+  · obtain ⟨x, hx, hv⟩ := hw
+    intro he
+    apply large_of_defect_zero a z t k x u v hx hv
+    rw [defect_eq_adjoint_pairing a z t k x y u α hx hy h1, hv, he, sub_self]
 
 /-- The sum identity is constructive: one nonzero border defect corrects the
 missing final row of any wide solution. No dimension formula is used. -/
