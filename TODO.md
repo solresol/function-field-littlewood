@@ -1,5 +1,13 @@
 # Research roadmap
 
+## 11 December decision
+
+The normalized impulse decides all forced wide queries when it exists. Both
+separator children have full two-root projections, which rule out that
+impulse. The rejecting sibling split fails even with the final row removed.
+Next pull the coupled wide annihilators back along the preceding digit at
+the actual primitive forcing. [Proof and replay](results/2026-12-11-forced-quotient.md)
+
 ## 10 December decision
 
 Retire terminal cancellation at a repeat. The odd-size square at even shift

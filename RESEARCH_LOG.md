@@ -1,5 +1,13 @@
 # Research log
 
+## Friday 11 December 2026 (Sydney)
+
+The normalized impulse decides all forced wide queries when it exists. Both
+separator children have full two-root projections, which rule out that
+impulse. The rejecting sibling split fails even with the final row removed.
+Next pull the coupled wide annihilators back along the preceding digit at
+the actual primitive forcing. [Proof and replay](results/2026-12-11-forced-quotient.md)
+
 ## Thursday, 10 December 2026 (Sydney)
 
 **Mathematical progress on auxiliary sharpness.** A feasible external
