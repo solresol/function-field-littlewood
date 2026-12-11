@@ -253,6 +253,47 @@ theorem repeat_tall_three_mode_iff (a : ℕ → K) (z w : Ω → K) (σ : Ω →
     show (2 * k + 1) / 2 = k by omega,
     show (2 * k + 2) / 2 = k + 1 by omega]
 
+/-- Pull opposite-root forcing through an odd-start wide window. The square and
+wide grandchildren see the sum and weighted difference on one square fibre.
+The output fixes the even moment and the root-weighted odd moment on each fibre. -/
+theorem odd_wide_opposite_forcing_iff (a : ℕ → K) (z w : Ω → K) (σ neg : Ω → Ω)
+    (he : ∀ j, a (2 * j) = a j) (ho : ∀ j, a (2 * j + 1) = ∑ q, w q * z q ^ j)
+    (hi : Function.Injective z) (hσ : ∀ q, z (σ q) = z q ^ 2)
+    (hn : ∀ q, z (neg q) = -z q) (h2 : (2 : K) ≠ 0)
+    (s k : ℕ) (h : Ω) (x y : K) (v : Ω → K) :
+    relation a z (2 * s + 1) (2 * k) (2 * k + 1)
+      (Pi.single h x + Pi.single (neg h) y) v ↔ ∃ odd even,
+      relation a z (s + 1) k k
+        (Pi.single (σ h) (x + y) - diagonal (fun q => w q * z q ^ s) *ᵥ even) odd ∧
+      relation a z (s + 1) k (k + 1)
+        (Pi.single (σ h) (z h * (x - y)) -
+          diagonal (fun q => w q * z q ^ (s + 1)) *ᵥ odd) even ∧
+      ∀ q, 2 * even (σ q) = v q + v (neg q) ∧
+        2 * (z q * odd (σ q)) = v q - v (neg q) := by
+  have hs (q : Ω) : σ (neg q) = σ q := hi (by rw [hσ, hσ, hn, neg_sq])
+  rw [relation_odd a z w σ he ho hσ]
+  simp only [mergeOdd, mulVec_add, transport_axis, hs, hn, pow_zero, pow_one, one_mul,
+    ← Pi.single_add, mul_sub, neg_mul, ← sub_eq_add_neg,
+    show (2 * k + 1) / 2 = k by omega, show (2 * k) / 2 = k by omega,
+    show (2 * k + 1 + 1) / 2 = k + 1 by omega]
+  apply exists_congr
+  intro odd
+  apply exists_congr
+  intro even
+  apply and_congr_right
+  intro _
+  apply and_congr_right
+  intro _
+  simp only [funext_iff, Pi.add_apply, transport_transpose_apply, pow_zero, pow_one, one_mul]
+  constructor
+  · intro hv q
+    have hp := hv (neg q)
+    rw [hs, hn] at hp
+    exact ⟨by linear_combination hv q + hp, by linear_combination hv q - hp⟩
+  · intro hv q
+    apply mul_left_cancel₀ h2
+    linear_combination (hv q).1 + (hv q).2
+
 /-- Transport a pair of annihilating child rows. The two matching identities
 are linear equalities on the inner even and odd moments, respectively. -/
 theorem mergeOdd_child_covectors (z w : Ω → K) (σ : Ω → Ω) (s : ℕ)

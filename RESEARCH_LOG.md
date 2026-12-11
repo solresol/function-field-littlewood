@@ -1,5 +1,47 @@
 # Research log
 
+## Saturday 12 December 2026 (Sydney)
+
+At the forced switch query of 11 December, neither grandchild rejects
+individually. Their projections onto the even-half moment at root 3 are
+the distinct singletons {1} and {4} in F₅. The repeat has a common split.
+This localizes the coupled obstruction one digit deeper.
+
+Lean theorem `TargetPreimage.odd_wide_opposite_forcing_iff` pulls opposite-root
+forcing through an odd-start 2k by 2k+1 window. On their common square fibre
+the square grandchild sees x+y and the wide grandchild sees z(x−y), before
+feedback. The output fixes the even and root-weighted odd moments on each square fibre.
+The result includes the r=1 opposite pair and assumes no nonsingular block.
+The targeted guarded Lean 4.35.0 build of FunctionFieldLittlewood.MergeResidual
+compiled the module in 3.2 s. Its new theorem uses propext, Classical.choice
+and Quot.sound. The checkout's Challenge placeholder is independent of it.
+
+For the Friday endpoint, use ascending root order (1,2,3,4) and let
+(a,b,c,d) denote the primitive even and odd moments at roots 2 and 3.
+On the switch, the square forces (3,1,0,4). Its first and fourth reduced
+annihilator equations after substitution have left sides 4+4a+4b and
+1+2a+3b. Twice the fourth minus the first forces b=1. The wide grandchild's
+second and third left sides are 1+b+3c+4d and 2c+d. Subtracting four times
+the third from the second forces b=4. On the repeat the unique square
+split (4,1,1,4) belongs to the wide grandchild's affine line.
+
+`python3 -m search.forced_grandchildren` exhausts the 625 inner splits on
+each of the two fixed paths (0.20 s, standard library, exact F₅, no seed).
+The recursive relations supply the child spaces. The huge endpoint spaces
+have not been independently kernel-checked. Friday's
+`python3 -m search.forced_quotient` (0.20 s) verifies the outer inputs;
+`python3 -m search.separating_suffix` (2.28 s) independently confirms the
+full parent decisions by exterior recurrence.
+
+Mathematical progress on auxiliary sharpness for the odd-characteristic
+example. Uniform Δ_p=2N and the characteristic-two construction remain
+unsettled here. The latest weekly handoff found in the checkout remains
+[21 November](results/2026-11-22-split-lines.md). Accessed 12 December Sydney:
+[Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1) covers arbitrary
+irreducible P over odd-characteristic fields.
+[Badziahin–Pavlenkov–Zorin v1](https://arxiv.org/abs/2608.22078v1)
+requires nonemptiness of the exceptional set for its characteristic-two result.
+
 ## Friday 11 December 2026 (Sydney)
 
 The normalized impulse decides all forced wide queries when it exists. Both

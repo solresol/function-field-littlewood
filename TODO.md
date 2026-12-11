@@ -1,5 +1,15 @@
 # Research roadmap
 
+## 12 December decision
+
+The forced switch has a one-coordinate obstruction one digit deeper. Its
+square and wide grandchildren force distinct values of the even-half root-3
+moment. On the repeat the wide line contains the square split. Next derive
+the criterion for a coordinate to be constant on the wide fibre along the
+preceding digit, and test whether its transported value differs from the
+square's on the switch. Preserve the prescribed output and both forcing
+amplitudes. [Proof and finite evidence](RESEARCH_LOG.md#saturday-12-december-2026-sydney)
+
 ## 11 December decision
 
 The normalized impulse decides all forced wide queries when it exists. Both
