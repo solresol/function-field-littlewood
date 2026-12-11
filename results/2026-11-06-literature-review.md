@@ -1,6 +1,6 @@
 # Weekly human-literature checkpoint — 6 November 2026 UTC
 
-Latest checkpoint: [13 November 2026](#13-november-2026-checkpoint).
+Latest checkpoint: [12 December 2026 Sydney](#12-december-2026-sydney-checkpoint).
 
 Scheduled 23:00 UTC / 7 November Sydney; sources accessed **6 November UTC**.
 Previous successful review: [30 October](2026-10-30-literature-review.md).
@@ -118,3 +118,72 @@ result, not a novelty claim. Next overlap: **6 November UTC**.
 Parent cleared overlap; only this existing literature record changes.
 Documentation only: no experiment, Lean build, shared startup execution,
 external artifact replay, dependency/runtime, schedule or user-machine work.
+
+## 12 December 2026 Sydney checkpoint
+
+Sources accessed 11 December UTC, after the 5 December Sydney review. Screened
+arXiv new and revised records from 27 November UTC to allow for indexing
+delays. Read the live roadmap and research log at
+[`07c2962`](https://github.com/solresol/function-field-littlewood/commit/07c29621bfa45383d1c721a50d7c4d066259c7f2).
+The current odd-prime target is attainment of Δₚ = 2N in the prescribed
+Lai–Sprang stream, where N = 2^{v₂(p−1)}. The verified odd-start forcing
+equivalence and exact F₅ switch obstruction concern the transport step. The
+next task is to determine when the wide-fibre coordinate stays constant
+along the preceding digit and compare it with the square's forced value.
+
+### A characteristic-two screen from two preprint coefficient lists
+
+Cora and Jeffrey Shallit's
+[arXiv:2612.10148](https://arxiv.org/abs/2612.10148v2) first appeared on
+7 December UTC and was revised on 10 December UTC. In the eight-symbol
+construction, Theorem 2 proves nonvanishing of every Hankel determinant
+of positive order and nonnegative shift over the integers, using reduction
+modulo 9 at even shifts and 49 at odd shifts. Corollary 7 gives the optimal
+t-adic constant 1/2 over ℚ in its base-two norm. The v2 seven-symbol
+postscript supplies four explicit coefficient blocks and defers the
+nonvanishing proof. The authors credit AI systems with both constructions
+and much of the text. The exclusion below follows from the explicit coefficient formulas. The
+linked Lean artifact and finite tests for smaller alphabets were not
+reviewed. [Sections 2–3 and 5–6 and the authors' disclosure](https://arxiv.org/html/2612.10148v2).
+
+Let `e_j = (1−λ_j)/2` for the paper's signed paperfolding sequence and set
+`E(x) = Σ e_j x^j` over 𝔽₂, with `x=t⁻¹`. Its recurrences
+`e_(2j)=j mod 2` and `e_(2j+1)=e_j` give
+`E = x²/(1+x⁴) + x E²`. Thus `𝔽₂(x,E)` has degree at most two over
+`𝔽₂(x)`.
+
+- In (3) the even and next odd output coefficients reduce to the same
+  `b_j mod 2 = 1+e_(j+1)+e_(j+2)`. If `B` is the generating series of
+  these `b_j mod 2`, then `B(x)=1/(1+x)+(x⁻¹+x⁻²)E(x)`, since
+  `e_0=e_1=0`. The reduced eight-symbol generating series is
+  `(1+x)B(x²)`.
+- In §6 the first two entries of each reduced block are 1 and the
+  fourth is `r mod 2`. The third is 1 at odd `r` and is `1+e_j` at
+  `r=2j`, since `e_(2j+1)=e_j`. The reduced seven-symbol generating
+  series is `(1+x+x²)/(1+x⁴) + x²E(x⁸) + x⁷/(1+x⁸)`.
+
+Frobenius keeps both series, and their multiples by `x` in the Laurent
+convention, in the same at-most-quadratic field. The same rational or
+quadratic alternative holds over every finite extension of 𝔽₂. Rational
+series give an exact zero for a denominator multiplier. Quadratic
+irrational series satisfy t-LC by de Mathan–Teulié. Both direct reductions
+can therefore be ruled out as t-adic seeds for Robertson's transfer.
+This is an all-indices deduction from the recurrences. Direct evaluation of the first 512 coefficients cross-checks the indexing.
+[Quadratic-series theorem and its application to paperfolding](https://arxiv.org/html/1806.04478v2#S7.SS2) ·
+[Robertson's transference theorem](https://doi.org/10.1112/mtk.70064).
+
+Sections 2 and 6 suffice to check the reduction. The shift-perturbation
+argument in §3.3 is an optional read if a future construction uses an
+odd-prime lift. The current odd-prime transport task continues.
+
+The four arXiv API queries, in order, covered Littlewood/function field,
+number walls/Hankel Laurent series, characteristic-two Laurent/power series,
+and automatic Hankel/Toeplitz determinants. Sorted by latest update, they
+returned 19/19, 24/24, 37/37 and 16/16. The only relevant update in those
+queries was the one above. Supplementary searches covered *Mathematika*,
+*Advances in Mathematics*, *Mathematics of Computation* and *Selecta
+Mathematica*. Lai–Sprang's Theorem 1.2 remains v1 and assumes odd
+characteristic. Badziahin–Pavlenkov–Zorin's v1 Theorems 3.1–3.2 still
+require a nonempty counterexample set for the characteristic-two metric
+conclusion. [Lai–Sprang](https://arxiv.org/html/2606.00633v1) ·
+[Badziahin–Pavlenkov–Zorin](https://arxiv.org/html/2608.22078v1).
