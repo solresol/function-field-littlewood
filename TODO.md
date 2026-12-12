@@ -1,5 +1,16 @@
 # Research roadmap
 
+## 13 December decision
+
+Retire separate child projections for the switch. Each allows all 625
+splits; only their shared inner moments force b=4. Next compute which
+common inner covectors lift the b-coordinate at successive preceding
+digits, and whether their affine constants predict switch versus repeat.
+Formal lemma: on a nonempty parity fibre, a prescribed coordinate is
+constant iff paired child covectors cancel on the shared variables and
+sum to that coordinate on the outer split. Carry the constant through
+the same identity. [Derivation and scope](RESEARCH_LOG.md#sunday-13-december-2026-sydney)
+
 ## 12 December decision
 
 The forced switch has a one-coordinate obstruction one digit deeper. Its

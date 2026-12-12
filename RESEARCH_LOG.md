@@ -1,5 +1,56 @@
 # Research log
 
+## Sunday 13 December 2026 (Sydney)
+
+Does a single parity child of the wide grandchild determine the even-half
+root-3 moment b? On the rejecting F₅ switch each child separately admits
+**every** outer split (a,b,c,d). Thus even the full separate projections
+lose the obstruction. Requiring the same four inner primitive moments gives
+a+d+3=0, b+1=0 and c+3d=0. This forces b=4, incompatible with the square's
+b=1. On the repeat the even child alone imposes a+b+3c+3d=0, the odd
+child admits every split, and together they impose a+2d+3=b+d=c+4=0.
+The square split (4,1,1,4) satisfies these three equations.
+
+A criterion for a preceding digit follows by eliminating only the shared
+inner moments. Write its two substituted equations as
+A_i z+B_i h+g_i=0, with outer split z, inner split h, and prescribed
+forcing and output incorporated in g_i. On a nonempty fibre, coordinate
+b has a constant value exactly when there are child row multipliers l_i
+with sum l_i B_i=0 and sum l_i A_i equal to the b-coordinate covector.
+Then b equals minus the sum of l_i g_i. Indeed constancy is annihilation
+of the homogeneous kernel in (z,h), whose annihilator is the stacked row
+space. This proves the criterion over any field for these affine systems.
+At the switch any certificate must use a **nonzero shared covector**
+l_0 B_0 = −l_1 B_1: otherwise each multiplier separately eliminates h,
+and its projected equation vanishes identically by the two full projections.
+Thus the next transport calculation can be restricted to the intersection
+of the two inner row spaces. Necessity of nonzero cancellation here is an
+exact finite result; its persistence along longer paths is unknown.
+
+Replay from the repository root: `python3 -m search.wide_child_forcing`
+(0.12 s, Python standard library, no seed). Uses the two fixed paths from
+Saturday, both row parities, exact row elimination and all 625 outer splits
+per projection. Inner variables are eliminated existentially; forcing,
+feedback and prescribed nonprimitive moments are retained. The combined
+sets reproduce Saturday's split enumeration using one more parity step.
+Reran `search.forced_grandchildren`, `search.forced_quotient` and
+`search.separating_suffix` as modules, including the independent exterior
+parent decisions. The r=1 F₃ control at (t,m,n)=(2,2,2) agreed between
+direct and recursive terminal tests. No independent direct Hankel readback
+at these huge endpoints or new Lean theorem is claimed.
+
+**Weekly assessment.** Mathematical progress on auxiliary odd-prime
+sharpness: the switch contradiction survives projection only if the
+children share inner moments. Neither uniform attainment nor the
+characteristic-two frontier was resolved. The [12 December weekly
+review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+supersedes Saturday's literature pointer. [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1)
+proves odd-characteristic failure for every irreducible P; the review
+excludes the two direct binary reductions of [Shallit–Shallit
+v2](https://arxiv.org/abs/2612.10148v2) by their at-most-quadratic
+generating series. Both primary records accessed 13 December Sydney.
+No binary search or new main-conjecture claim.
+
 ## Saturday 12 December 2026 (Sydney)
 
 At the forced switch query of 11 December, neither grandchild rejects
