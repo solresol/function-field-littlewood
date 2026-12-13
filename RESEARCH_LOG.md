@@ -1,5 +1,48 @@
 # Research log
 
+## Monday 14 December 2026 (Sydney)
+
+**Which shared moment must a switch certificate transport?** At the fixed
+F₅ switch geometry from 13 December, allow both primitive forcing amplitudes
+x,y and all four prescribed outputs v to vary. The projection of the wide
+grandchild onto (b,x,y,v) is *exactly* the hyperplane
+
+    b + x − y + 3(v₁ + v₂ + v₃ + v₄) = 0.
+
+Thus every forcing/output choice is feasible in this wide relation, and
+determines b. At the repeat the projection is the whole seven-dimensional
+space. There every b is feasible for every forcing/output choice. This is a
+statement about the wide relation alone; the sibling must still agree on
+the full split. For the actual switch the formula gives 4 and the square
+requires 1, recovering the contradiction.
+
+The switch has a unique pair of substituted child rows giving the displayed
+equation. In the variable order (a,b,c,d | e,f,g,h | x,y,v₁,v₂,v₃,v₄),
+the even summand is (3,3,0,0 | 4,4,4,2 | 1,4,3,3,3,3); the odd summand
+is (2,3,0,0 | 1,1,1,3 | 0,0,0,0,0,0). Thus only the even child supplies
+the parameter dependence. For uniqueness after specialization, the two
+row spaces on the eight moment variables have dimensions 4 and 3 and
+their sum has dimension 7. Two decompositions would differ by an element
+of their zero intersection. This identifies the normalized shared
+functional to transport, including which side carries its forced value.
+
+Exact elimination with the same zero-based endpoint and parity conventions
+as 13 December, seed (126,8), 50 repeats, switch or repeat, suffix
+(0,1),(1,1),(1,1). Ran `python3 -m search.switch_moment_law` (0.12 s,
+Python standard library, deterministic). Compared the entire projected
+row space with substitution into the unsplit wide relation; these checks
+share the recursive relation engine. Reran `search.wide_child_forcing`
+and `search.forced_grandchildren` as modules. No direct Hankel computation
+at these endpoints. Exact fixed-geometry linear algebra, no Lean result
+or implication for all path lengths or primes. The settled r=1 comparison
+is unchanged.
+
+The 12 December weekly literature review remains the screening reference.
+[Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1), checked 14 December
+Sydney, proves failure for irreducible P over every ground field of odd
+characteristic. The calculation concerns auxiliary sharpness for its stream.
+No new characteristic-two candidate was proposed.
+
 ## Sunday 13 December 2026 (Sydney)
 
 Does a single parity child of the wide grandchild determine the even-half

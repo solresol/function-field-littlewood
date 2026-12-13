@@ -1,5 +1,17 @@
 # Research roadmap
 
+## 14 December decision
+
+At the fixed switch the wide relation forces b for every forcing/output,
+with unique shared covector (4,4,4,2) on the even side. The repeat permits
+every b even at fixed forcing/output. Next pull the *even and odd summands*
+in the 14 December log through their respective preceding parity merges.
+Test whether the zero parameter term on the odd side persists or whether
+both sides acquire cancelling parameter terms. Formal lemma: disjointness
+of the two child row spaces on moment variables makes a normalized lift
+unique after specialization when each child's restriction is injective.
+[Calculation and scope](RESEARCH_LOG.md#monday-14-december-2026-sydney)
+
 ## 13 December decision
 
 Retire separate child projections for the switch. Each allows all 625
