@@ -1,5 +1,37 @@
 # Research log
 
+## Tuesday 15 December 2026 (Sydney)
+
+Can specializing away the six forcing/output parameters obscure a second
+decomposition of the normalized switch row? In
+`TargetPreimage.unique_moment_lift_iff`, let e and o restrict the two full
+child row spaces to covectors on the moment variables. For any chosen pair
+(a,b), its sum e(a)+o(b) has a unique lift exactly when each restriction
+is injective and their images intersect trivially. The forward direction
+translates any cancelling pair by (a,b), so uniqueness even at one
+attained row detects both kinds of ambiguity. This applies over every
+field, including to zero parameter values. It concerns the linear moment
+coefficients of specialized affine equations.
+
+At Monday's fixed switch the raw annihilator basis sizes, full substituted
+row ranks, and moment-only ranks are respectively (4,4,4) and (3,3,3).
+Measured by applying `basis` over F₅ to the full and first-eight columns
+constructed by `search.switch_moment_law`. The combined moment rank is 7.
+Thus at this geometry even the raw child row in each annihilator is
+determined by the normalized moment equation. This last application uses
+exact Python ranks; the general equivalence alone is kernel-checked.
+
+Replayed `python3 -m search.switch_moment_law` (0.13 s, no random seed,
+same single switch and repeat inputs as 14 December). Prepared Lean 4.35.0
+passed readiness; guarded `lake build FunctionFieldLittlewood.ProjectedCovectors`
+built the changed module in 3.7 s. A fresh import and `#print axioms`
+reported propext, Classical.choice and Quot.sound. Pins unchanged.
+The 12 December weekly human-literature checkpoint applies.
+[Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1), accessed 15 December
+Sydney, establishes odd-characteristic failure; this lemma verifies a
+criterion for the auxiliary sharpness argument. The parameter dependence
+one merge earlier and the uniform Δₚ bound remain unresolved.
+
 ## Monday 14 December 2026 (Sydney)
 
 **Which shared moment must a switch certificate transport?** At the fixed

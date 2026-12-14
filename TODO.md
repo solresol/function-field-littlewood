@@ -1,5 +1,14 @@
 # Research roadmap
 
+## 15 December decision
+
+The normalized-lift uniqueness criterion from 14 December is now an iff
+in `ProjectedCovectors.lean`. At the preceding merge, pull back each of
+the two specified summands. Check the kernels of the individual moment
+restrictions and the intersection of their images before attributing
+parameter dependence to either side. If a test fails, exhibit a cancelling
+pair and check whether its parameter part changes the attribution.
+
 ## 14 December decision
 
 At the fixed switch the wide relation forces b for every forcing/output,

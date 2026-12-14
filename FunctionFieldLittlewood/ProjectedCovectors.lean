@@ -11,6 +11,36 @@ open scoped BigOperators
 
 variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
 
+/-- For a chosen lift of a normalized moment row, uniqueness after forgetting
+the parameters is equivalent to injectivity on each child's row space and
+disjointness of the two restricted images. The child spaces may already be
+substituted rows, so this makes no uniqueness claim about generator weights. -/
+theorem unique_moment_lift_iff {E O : Type*} [AddCommGroup E] [Module K E]
+    [AddCommGroup O] [Module K O] (e : E →ₗ[K] Dual K X) (o : O →ₗ[K] Dual K X)
+    (a : E) (b : O) :
+    (∀ c d, e c + o d = e a + o b → c = a ∧ d = b) ↔
+      Function.Injective e ∧ Function.Injective o ∧ Disjoint (LinearMap.range e) (LinearMap.range o) := by
+  constructor
+  · intro unique
+    have kernel (u : E) (v : O) (h : e u + o v = 0) : u = 0 ∧ v = 0 := by
+      obtain ⟨hu, hv⟩ := unique (u + a) (v + b) (by simp only [map_add]; calc
+        _ = (e u + o v) + (e a + o b) := by abel
+        _ = _ := by rw [h, zero_add])
+      exact ⟨add_right_cancel (hu.trans (zero_add a).symm), add_right_cancel (hv.trans (zero_add b).symm)⟩
+    refine ⟨fun x y h => sub_eq_zero.mp (kernel (x-y) 0 (by simp [h])).1,
+      fun x y h => sub_eq_zero.mp (kernel 0 (x-y) (by simp [h])).2, ?_⟩
+    rw [Submodule.disjoint_def]
+    rintro _ ⟨u, rfl⟩ ⟨v, hv⟩
+    rw [(kernel u (-v) (by simp [hv])).1, map_zero]
+  · rintro ⟨he, ho, hd⟩ c d h
+    have eq : e (c-a) = o (b-d) := by
+      rw [map_sub, map_sub, sub_eq_sub_iff_add_eq_add]
+      simpa [add_comm] using h
+    have hz := Submodule.disjoint_def.mp hd _ (show e (c-a) ∈ LinearMap.range e from ⟨_, rfl⟩)
+      (show e (c-a) ∈ LinearMap.range o from ⟨_, eq.symm⟩)
+    exact ⟨sub_eq_zero.mp (he (hz.trans (map_zero e).symm)),
+      (sub_eq_zero.mp (ho (eq.symm.trans (hz.trans (map_zero o).symm)))).symm⟩
+
 /-- Factor a row vanishing on the two child constraints and the output equation.
 The last summand is the multiplier for the prescribed output. -/
 private theorem factor_child_rows {Y₀ Y₁ M : Type*}
