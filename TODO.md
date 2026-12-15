@@ -1,5 +1,15 @@
 # Research roadmap
 
+## 16 December decision
+
+At the fixed switch, the odd summand's zero parameter term splits uniquely
+as D and −D, where D=−v₁+v₂+v₃−v₄. The four terms together require exactly
+x−y, the output sum and D. The initial substitution already factors through these three
+quantities at every depth. Next determine when the odd branch can see X:
+trace the sole incoming 2X forcing coordinate through root squaring and
+test its pairing with the normalized child rows. Distinguish vanishing by
+the forcing map itself from cancellation imposed by the child annihilator.
+
 ## 15 December decision
 
 The normalized-lift uniqueness criterion from 14 December is now an iff

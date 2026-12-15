@@ -1,5 +1,60 @@
 # Research log
 
+## Wednesday 16 December 2026 (Sydney)
+
+Does the odd switch covector's zero parameter term survive the preceding
+parity merge? At the fixed F₅ switch it splits uniquely into opposite
+nonzero output functionals. In the 14 December notation put X=x−y,
+S=v₁+v₂+v₃+v₄ and D=−v₁+v₂+v₃−v₄. In row-parity order the four parameter
+terms are
+
+| parent summand | even row | odd row |
+|---|---|---|
+| even | 3X+S | 3X+2S |
+| odd | D | −D |
+
+Consequently the four terms together have parameter rank three. Subtracting
+the even entries recovers S, then either even entry gives X, and the odd
+entry gives D. These three independent functionals are an exact quotient
+for these four terms. At the prescribed switch output (3,4,2,0), D=3.
+Discarding output dependence on the odd branch loses information even on
+the actual fibre. Forcing dependence still lies on the even branch here.
+
+There is also an all-depth upper bound for this fixed starting substitution.
+Before the first split, the parameters enter forcing only through 2X and
+the output only through 3(v₁+v₄) and 3(v₂+v₃). The latter two sums are
+equivalent to (S,D) since 2 is invertible. Every further parity substitution
+is linear in these input coordinates and newly free moments. Induction
+therefore bounds the parameter rank by three at every depth with these
+free coordinates. The four rows above attain this bound. This factorization
+does not assert that all three directions survive each subsequent projection.
+
+To check uniqueness, keep the eight previous moment variables and four new
+primitive half moments. For the even parent, the two moment restrictions
+have ranks 4 and 4 with combined rank 8. For the odd parent the ranks are
+4 and 3 with combined rank 7. Each separate rank equals its raw annihilator
+dimension. Thus the restrictions are injective with disjoint images in both
+cases, so specialization cannot move a parameter contribution between sides.
+Enumeration of the two finite row spaces recovers each prescribed row's
+unique decomposition. No assumption on eigenlines is needed.
+
+Deterministic F₅ replay: seed (126,8), fifty (1,1) digits, then (1,0),
+(0,1),(1,1),(1,1). Same wide geometry and row/column endpoints as on
+14 December. Ran `python3 -m search.switch_parameter_transport` (0.13 s,
+Python 3.12.14 standard library) and `python3 -m search.switch_moment_law`.
+Eliminating the newest four moments recovers the entire previous child row
+space on each side using the earlier substitution implementation. Both
+calculations use the recursive boundary engine. No endpoint Hankel
+elimination, new Lean proof, or sampling.
+
+Mathematical progress on the auxiliary switch obstruction at one geometry.
+The rank-three quotient concerns the four normalized summands only.
+Uniform Δₚ=2N and transport along arbitrary prefixes remain open here.
+The r=1 Adiceam–Badziahin comparison is unaffected. Consulted the
+[12 December literature review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint).
+Odd-characteristic failure for every irreducible P is already proved.
+[Lai–Sprang v1, accessed 16 December Sydney](https://arxiv.org/abs/2606.00633v1).
+
 ## Tuesday 15 December 2026 (Sydney)
 
 Can specializing away the six forcing/output parameters obscure a second
