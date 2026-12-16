@@ -190,6 +190,38 @@ private theorem transport_axis (z : Ω → K) (σ : Ω → Ω) (j : Ω) (c : K) 
       simp [mulVec, dotProduct_single, transport]
     · simp [mulVec, dotProduct_single, transport, h, Ne.symm h]
 
+/-- Follow a row-parity path with the feedback vector at each split prescribed.
+The vector is subtracted after transport, as in the parity merge equations. -/
+def forcingPath (z : Ω → K) (σ : Ω → Ω) :
+    List (ℕ × (Ω → K)) → (Ω → K) → (Ω → K)
+  | [], u => u
+  | (b, f) :: tail, u => forcingPath z σ tail (transport z σ b *ᵥ u - f)
+
+/-- A perturbation at root one survives every remaining split with identical
+feedback, independently of the parities and the background forcing. -/
+theorem forcingPath_one (z : Ω → K) (σ : Ω → Ω) (i : Ω)
+    (hz : z i = 1) (hs : σ i = i) (path : List (ℕ × (Ω → K)))
+    (u : Ω → K) (c : K) :
+    forcingPath z σ path (u + Pi.single i c) =
+      forcingPath z σ path u + Pi.single i c := by
+  induction path generalizing u with
+  | nil => rfl
+  | cons step tail ih =>
+    rcases step with ⟨b, f⟩
+    simp only [forcingPath, mulVec_add, transport_axis, hz, hs, one_pow, one_mul]
+    rw [add_sub_right_comm, ih]
+
+/-- An opposite-root perturbation enters the fixed root at the first split.
+Its pairing at any descendant depends only on the row's root-one coordinate. -/
+theorem forcingPath_neg_pairing (z : Ω → K) (σ : Ω → Ω) (i j : Ω)
+    (hi : z i = 1) (hj : z j = -1) (hs : σ i = i) (ht : σ j = i)
+    (b : ℕ) (f u row : Ω → K) (tail : List (ℕ × (Ω → K))) (c : K) :
+    row ⬝ᵥ (forcingPath z σ ((b, f) :: tail) (u + Pi.single j c) -
+      forcingPath z σ ((b, f) :: tail) u) = row i * ((-1 : K) ^ b * c) := by
+  simp only [forcingPath, mulVec_add, transport_axis, ht, hj]
+  rw [add_sub_right_comm, forcingPath_one z σ i hi hs, add_sub_cancel_left,
+    dotProduct_single]
+
 /-- Pull a single-root query through an odd shift. Opposite output coordinates
 fix the sum and difference on every square fibre. The two rectangular child
 relations retain all remaining coordinates and share the same half moments. -/

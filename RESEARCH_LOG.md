@@ -1,5 +1,47 @@
 # Research log
 
+## Thursday 17 December 2026 (Sydney)
+
+Where does the fixed switch's odd summand first detect X=x−y?
+Hold all free split moments and other input parameters fixed.
+The incoming 2X at root −1 becomes −2X at root 1 on the odd branch.
+Every subsequent parity step leaves that perturbation at root 1 with
+the same amplitude. In Lean, `TargetPreimage.forcingPath_neg_pairing`
+proves the arbitrary-path pairing formula over a field: the terminal row
+contributes its root-one coefficient times the incoming amplitude times
+the sign of the first parity. The path uses identical feedback in both
+evaluations. This follows by induction using the existing single-axis
+transport identity. It supplies the transport half of a detection criterion;
+it does not specify which child covectors lift the normalized query.
+
+At the 16 December F₅ geometry the odd summand has coefficient zero,
+as do its two children. In even-first order its four grandchildren have
+root-one coefficients (4,1,0,0). Hence the first detection occurs at
+suffixes 00 and 01 below the odd summand, with opposite contributions
+2X and 3X. Their parent loses the signal by cancellation. This rules out
+permanent X-independence on that subtree.
+
+Exact deterministic replay: start (126,8), fifty (1,1) digits and then
+(1,0),(0,1),(1,1),(1,1), with endpoint and rectangular boundary conventions
+from the 16 December replay. `python3 -m search.odd_switch_detection`
+(0.20 s, standard library) enumerated each raw annihilator and checked
+injectivity of its pullback and uniqueness of each sibling decomposition
+in the unrestricted forcing/output and shared-moment variables. The initial
+odd row is lifted using the original parameter substitution. Direct propagation
+of the X column through the split formula independently checks the signs;
+both row and column calculations use the existing recursive model.
+Replayed `python3 -m search.switch_parameter_transport` for the parent.
+Only the forcing-path formula is kernel-checked. The guarded Lean 4.35.0
+`lake build FunctionFieldLittlewood.MergeResidual` passed and axiom audits
+of both path lemmas returned propext, Classical.choice and Quot.sound.
+
+Mathematical progress on auxiliary transport for the known odd-characteristic
+counterexample. The result gives neither a uniform Δₚ upper bound nor a
+characteristic-two construction; the r=1 comparison remains as before.
+Consulted the [12 December review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint).
+Lai–Sprang's odd-characteristic theorem applies to every irreducible P.
+[Lai–Sprang v1, accessed 17 December Sydney](https://arxiv.org/abs/2606.00633v1).
+
 ## Wednesday 16 December 2026 (Sydney)
 
 Does the odd switch covector's zero parameter term survive the preceding

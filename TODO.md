@@ -1,5 +1,15 @@
 # Research roadmap
 
+## 17 December decision
+
+At the fixed switch, the first odd-subtree detection of X occurs at
+suffixes 00 and 01, two splits below the odd summand. Next explain the
+opposite nonzero coefficients from the two sibling annihilators: find
+a criterion on their shared moment restrictions forcing a nonzero
+root-one coefficient on the even grandchild. Cancellation then determines
+its sibling. Test the criterion against the repeat before extending it to
+other prefixes. The transport along each path is now kernel-checked.
+
 ## 16 December decision
 
 At the fixed switch, the odd summand's zero parameter term splits uniquely
