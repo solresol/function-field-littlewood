@@ -1,5 +1,12 @@
 # Research roadmap
 
+## 18 December decision
+
+At the switch the odd sibling imposes the detection law. Next derive
+when the primal probe e₁−C₂−C₃ belongs to that child relation from
+its preceding parity merge, retaining the matched repeat as a negative
+control. This would explain when the local criterion survives transport.
+
 ## 17 December decision
 
 At the fixed switch, the first odd-subtree detection of X occurs at

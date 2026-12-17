@@ -1,5 +1,46 @@
 # Research log
 
+## Friday 18 December 2026 (Sydney)
+
+At the 00/01 sibling merge below the fixed switch's odd summand, does
+the shared moment covector determine root-one detection? Write h for
+the even child's four coefficients on the free split moments in
+`split` order. The odd child's restriction is −h. For every compatible
+decomposition at this geometry with zero parent root-one coefficient,
+the even coefficient is h₂+h₃. Thus detection is equivalent to
+h₂+h₃ ≠ 0. This is an auxiliary F₅ statement for the known odd-characteristic
+example, with no change to the uniform Δₚ target or the r=1 comparison.
+
+Proof at these endpoints: project each entire child annihilator to
+(its own four shared coefficients, its root-one coefficient A).
+For the switch odd child a reduced basis is (10020,01021,00131),
+so every row satisfies A=h₂+h₃ in its own shared coordinates.
+The parent root-one forcing maps with coefficient +1 on both branches.
+Its zero pairing forces opposite child coefficients, giving the stated
+even formula. In the normalized decomposition the even h=(1,0,4,4)
+gives 4, and its sibling gives 1. The switch even image is the full
+five-space, so the even relation alone cannot imply the criterion.
+
+At the matched repeat both images contain (0,0,0,0,1). One can vary
+the two root-one coefficients oppositely while fixing both shared
+restrictions and their parent root-one sum. Other parent coordinates
+may change. Shared restrictions alone therefore cannot yield the same
+detection rule there.
+
+Reproduce with `python3 -m search.sibling_moment_detection` and
+`python3 -m search.odd_switch_detection` (Python standard library,
+under one second each, deterministic, no seeds). Start at (126,8),
+50 repeats, then the switch or repeat digit, (0,1),(1,1),(1,1).
+Use the same rectangular wide shape and row-parity path 1,0 as on
+17 December. Exact row reduction computes the complete projected
+spaces. A primal membership check of the root-one unit minus free
+columns two and three verifies the dual identity in the same recursive
+boundary model. These are finite linear-algebra certificates.
+Consulted the [12 December review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+and [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1), accessed
+18 December Sydney. Their result covers every irreducible P in odd
+characteristic. The characteristic-two frontier was not investigated.
+
 ## Thursday 17 December 2026 (Sydney)
 
 Where does the fixed switch's odd summand first detect X=x−y?
