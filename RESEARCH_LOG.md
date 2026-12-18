@@ -1,5 +1,40 @@
 # Research log
 
+## Saturday 19 December 2026 (Sydney)
+
+Does the odd-sibling probe fail at the matched repeat inside one child,
+or only when the preceding parity merge identifies their free moments?
+Use the exact 18 December endpoint pair and row path 1,0,1. In root
+order 1,2,3,4 the probe has forcing (1,1,0,0) and output (0,0,4,0).
+For amplitude h, row reduction over F₅ gives these complete fibres in
+the four free coordinates of `split`:
+
+- At both endpoints the even child forces (−h,0,h,h).
+- At the switch the odd child allows (t−2h,t−h,t,t) for arbitrary t.
+- At the repeat the odd child forces (−3h,−2h,−h,−h).
+
+The switch accepts uniquely at t=h. The repeat children are individually
+feasible but their fourth coordinates force h=−h, excluding every nonzero
+probe. This locates the obstruction one merge earlier than the parent
+membership test. In Lean, `TargetPreimage.probe_split_transport` proves
+the two compatibility equivalences from these coordinate forms over any
+field with 2 ≠ 0. Extraction of the forms at the two actual endpoints is
+exact Python linear algebra, outside the Lean theorem.
+
+Reproduce with `python3 -m search.probe_split` (standard library, 0.17 s,
+deterministic). Start at (126,8), 50 repeats, then switch or repeat,
+followed by (0,1),(1,1),(1,1). The script projects the full grandchild
+annihilators onto four free coordinates and the probe amplitude. It also
+checks primal span membership for every normalized tuple in F₅⁴ using
+the same recursive relations. Built `FunctionFieldLittlewood.MergeResidual`
+with the prepared pinned Lean 4.35.0 and guarded Lake runner.
+
+Consulted the [12 December weekly review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+and verified the odd-characteristic scope of [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1)
+on 19 December Sydney. This local result concerns their odd-characteristic
+example. The uniform Δₚ=2N target, r=1 comparison and characteristic-two
+frontier retain their previous status.
+
 ## Friday 18 December 2026 (Sydney)
 
 At the 00/01 sibling merge below the fixed switch's odd summand, does

@@ -1,5 +1,13 @@
 # Research roadmap
 
+## 19 December decision
+
+The repeat rejects the probe because its individually feasible children force
+opposite fourth moments. Next derive the odd child's fourth-coordinate
+restriction from its primitive moment equations along the repeated prefix.
+Test whether that restriction, together with the common even response,
+suffices to distinguish a family of prefixes.
+
 ## 18 December decision
 
 At the switch the odd sibling imposes the detection law. Next derive

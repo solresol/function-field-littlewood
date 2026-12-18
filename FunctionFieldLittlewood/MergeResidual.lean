@@ -351,4 +351,28 @@ theorem repeat_pair_covector (z A B x y : K) :
     A * (x + y) + B * (z * (x - y)) =
       (A + z * B) * x + (A - z * B) * y := by ring
 
+/-- In the reduced split equations for the probe line, the common even
+child fixes all four coordinates. The switch odd fibre is a line with
+parameter t; the repeat odd fibre fixes the fourth coordinate to -h.
+This eliminates the reduced equations, independently of their extraction. -/
+theorem probe_split_transport (h : K) (h2 : (2 : K) ≠ 0) :
+    (∀ t : K, ((-h, (0 : K), h, h) = (t - 2*h, t - h, t, t) ↔ t = h)) ∧
+    (((-h, (0 : K), h, h) = (-3*h, -2*h, -h, -h)) ↔ h = 0) := by
+  constructor
+  · intro t
+    constructor
+    · intro he
+      exact (congrArg (fun w : K × K × K × K => w.2.2.2) he).symm
+    · rintro rfl
+      simp only [Prod.mk.injEq, sub_self, and_true]
+      ring
+  · constructor
+    · intro he
+      have hh : h = -h := (Prod.mk.inj (Prod.mk.inj (Prod.mk.inj he).2).2).2
+      exact (mul_eq_zero.mp (show (2 : K) * h = 0 by linear_combination hh)).resolve_left h2
+    · rintro rfl
+      simp
+
+#print axioms probe_split_transport
+
 end FunctionFieldLittlewood.TargetPreimage
