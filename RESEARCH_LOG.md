@@ -1,5 +1,43 @@
 # Research log
 
+## Monday 21 December 2026 (Sydney)
+
+Can the two child fibres for the normalized 19 December probe be matched
+using only their fourth coordinate throughout the F₅ repeat cycle from
+(126,8)? No. After 52 repeats and the switch, the even child forces
+(3,4,4,4). The odd child's whole line is (a,a−1,1,2a+2). Its fourth
+coordinate agrees at a=1, but its third is always 1. This retires the
+single-coordinate explanation beyond the fixed 50-repeat pair.
+
+For this probe the inclusion-minimal coordinate sets that decide joint
+membership across **both exits and every prefix length L≥50** are
+{1,3}, {1,4}, and {2,3,4}, numbered in split order. Here a set decides
+membership when the projections of the two child fibres intersect exactly
+when the fibres intersect. This is an exact finite-state computation
+with a periodicity argument. It does not determine terminal acceptance.
+
+Indeed put A=127·2^(L−2), B=9·2^(L−2). Substituting the four suffix
+digits and row path 1,0,1 into the integer half-size formulas of
+`split` gives child shapes (A+1,B,B) on both even branches and the
+repeat odd branch, and (A+1,B−1,B) on the switch odd branch. The local
+parent shift is 1 mod 8, so the split map is constant for each parity.
+These child relations are components of the correlated state at prefix
+L−2, whose q=A−1 and k=B−1. The complete state and phase coincide at
+48 and 63 and the repeat transition is deterministic. Thus 50 through
+64 cover every subsequent case. For each exit and phase the script tests
+all 625 tuples against both annihilators and checks every nonempty subset
+of coordinates. At L=52 it also checks primal membership by adjoining
+each point to the canonical child basis.
+
+Reproduce with `python3 -m search.probe_coordinate_screen` (0.33 s),
+`python3 -m search.repeated_ray_cycle` and `python3 -m search.probe_split`
+(under 5 s combined). Python standard library, no random seeds. These
+calculations reuse the exact boundary recurrence. They give no uniform
+odd-prime sharpness result, Lean theorem, r=1 change or binary result.
+Latest in-repository weekly review is dated 12 December. Checked the
+odd-characteristic scope of [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1)
+on 21 December Sydney. No new characteristic-two candidate was used.
+
 ## Saturday 19 December 2026 (Sydney)
 
 Does the odd-sibling probe fail at the matched repeat inside one child,

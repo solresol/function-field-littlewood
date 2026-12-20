@@ -1,5 +1,14 @@
 # Research roadmap
 
+## 21 December decision
+
+The fourth moment alone fails on the reachable switch at 52 repeats.
+For the normalized probe on the (126,8) cycle, coordinates {1,3}
+decide compatibility on both exits for all L≥50. Next derive a criterion
+from the split equations explaining why equality on that pair suffices,
+or exhibit a different reachable cycle where it fails. Keep the terminal
+acceptance step separate from this local membership test.
+
 ## 19 December decision
 
 The repeat rejects the probe because its individually feasible children force
