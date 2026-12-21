@@ -375,4 +375,25 @@ theorem probe_split_transport (h : K) (h2 : (2 : K) ≠ 0) :
 
 #print axioms probe_split_transport
 
+/-- On the reduced F₅ switch fibres after 50 repeats, adding s times
+the root-one forcing to h times the normalized probe is invisible to
+moments one and three. Full compatibility cuts out exactly s = 0. -/
+theorem switch_probe_plane (h s : ZMod 5) :
+    (∃ t : ZMod 5, -h + 2*s = -2*h + t ∧ h + 4*s = 2*s + t) ∧
+    ((∃ t : ZMod 5, (-h + 2*s, 4*s, h + 4*s, h + 2*s) =
+      (-2*h + t, -h + 3*s + t, 2*s + t, 4*s + t)) ↔ s = 0) := by
+  constructor
+  · exact ⟨h + 2*s, by ring, by ring⟩
+  · constructor
+    · rintro ⟨t, ht⟩
+      have h₁ := (Prod.mk.inj ht).1
+      have h₄ := congrArg (fun w : ZMod 5 × ZMod 5 × ZMod 5 × ZMod 5 => w.2.2.2) ht
+      have hc : (4 : ZMod 5) * s = 0 := by linear_combination h₁ - h₄
+      exact (show ∀ a : ZMod 5, 4 * a = 0 → a = 0 by decide) s hc
+    · rintro rfl
+      refine ⟨h, ?_⟩
+      simp <;> ring
+
+#print axioms switch_probe_plane
+
 end FunctionFieldLittlewood.TargetPreimage

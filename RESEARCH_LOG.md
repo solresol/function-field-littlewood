@@ -1,5 +1,36 @@
 # Research log
 
+## Tuesday 22 December 2026 (Sydney)
+
+Does the {1,3} shared-moment test decide compatibility on the whole
+forcing/output space? Already at the 50-repeat switch from (126,8),
+it accepts a full plane whose compatible inputs form only a line.
+Write the input as forcing (h+s,h,0,0), output (0,0,−h,0), over F₅.
+The even fibre is the point (−h+2s,4s,h+4s,h+2s). The odd fibre is
+(−2h+t,−h+3s+t,2s+t,4s+t) as t varies. Both selected coordinates match
+at t=h+2s. Matching coordinate four then requires 4s=0, hence s=0,
+which also suffices. Thus projection forgets precisely one independent
+compatibility condition on this plane. This obstructs extending the
+normalized-probe test without controlling its admissible perturbations.
+
+The two formulas follow by linearity from the even point and odd line at
+(h,s)=(1,0) and (0,1); the common odd direction is (1,1,1,1).
+Independent of this interpolation, `python3 -m search.switch_probe_plane`
+checks both formulas against primal child basis membership for all 25
+inputs and all 625 free tuples per child (0.61 s, standard library, no seed).
+Uses the existing endpoint, split and exact boundary recurrence.
+`switch_probe_plane` in MergeResidual formalises elimination of these
+reduced equations. Extraction from the recursive child spaces remains
+computational. Build target: `lake build FunctionFieldLittlewood.MergeResidual`
+under prepared Lean 4.35.0, unchanged manifest and guarded runner.
+
+Mathematical progress on the auxiliary odd-prime selector only. No
+terminal acceptance or uniform Δ bound follows. The r=1 comparison and
+characteristic-two roadmap remain as previously recorded. Latest weekly
+review found in the repository: 12 December. [Lai–Sprang v1, 30 May
+2026](https://arxiv.org/abs/2606.00633v1), accessed 22 December Sydney,
+concerns odd characteristic; the present computation studies its specific stream.
+
 ## Monday 21 December 2026 (Sydney)
 
 Can the two child fibres for the normalized 19 December probe be matched
