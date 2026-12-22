@@ -1,5 +1,38 @@
 # Research log
 
+## Wednesday 23 December 2026 (Sydney)
+
+Does the preceding merge force the perturbation s to vanish on the 22 December
+plane? On the 50-repeat (126,8) switch over F₅, follow parities (1,0,1)
+inside the wide child. Omit the final switch equations and impose the sibling
+relations. Already the nearest sibling, with the inherited wide boundary map,
+cuts the plane to h=0. All three siblings together still permit every s when
+outer parameters are free. On the recorded outer ray
+(x,y,v) = x·(1,2,3,4,2,0), their intersection projects exactly to
+(h,s)=(0,2x). Thus for x=1 the perturbation survives all three siblings.
+Imposing the outer square as well forces x=h=s=0. The normalized reachable
+input set misses the entire test plane. Inferring sufficiency of the two
+projected moments from s=0 here would be vacuous.
+
+Exact computational result for one endpoint and exit. The 24 coordinates
+are four outer split variables, six outer parameters, three four-coordinate
+splits, and h,s. Pull back each sibling annihilator and project its kernel.
+An explicit normalized lift has outer split (3,1,2,1), then (1,1,4,4)
+and two zero splits. Direct primal span membership verifies each sibling.
+The outer-square exclusion uses the whole lift space. The prior exhaustive
+square regression independently recovers its unique split (3,1,0,4).
+
+Reproduce with python3 -m search.switch_plane_preimage (0.10 s),
+python3 -m search.forced_grandchildren (0.15 s) and
+python3 -m search.switch_probe_plane (0.82 s). Deterministic exact arithmetic,
+no seed. Prepared theorem-prover pin and import checks passed. No Lean source
+changed or new proof claimed. Challenge.lean:37 remains unfinished.
+Consulted the 12 December in-repository weekly review; full weekly automated
+output unavailable. [Lai–Sprang v1, 30 May 2026](https://arxiv.org/abs/2606.00633v1)
+already establishes failure for every irreducible P(t) in odd characteristic.
+This local calculation leaves the uniform bound, r=1 comparison and
+characteristic-two programme open at their previous status.
+
 ## Tuesday 22 December 2026 (Sydney)
 
 Does the {1,3} shared-moment test decide compatibility on the whole
