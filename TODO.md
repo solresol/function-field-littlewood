@@ -1,5 +1,14 @@
 # Research roadmap
 
+## 24 December decision
+
+The full normalized switch image is a singleton. The scalar first minus
+third distinguishes its two fibres, although every individual coordinate
+can match. Derive from the sibling equations when the odd direction is
+annihilated by this scalar and whether its evaluation on the two fibres
+can be propagated along the repeat cycle. Compare the other exit before
+using this scalar in a selector.
+
 ## 23 December decision
 
 For the normalized 50-repeat switch, the outer square and three off-path

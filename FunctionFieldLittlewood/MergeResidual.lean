@@ -396,4 +396,20 @@ theorem switch_probe_plane (h s : ZMod 5) :
 
 #print axioms switch_probe_plane
 
+/-- On the computed reachable ray at the 50-repeat exit, the even point has
+first minus third moment equal to x, while the odd line has value -x.
+Either coordinate separately can be matched at every scale. -/
+theorem reachable_switch_pair (x : ZMod 5) :
+    (∃ t : ZMod 5, 2*x = t) ∧ (∃ t : ZMod 5, x = x+t) ∧
+    ((∃ t : ZMod 5, 2*x = t ∧ x = x+t) ↔ x = 0) := by
+  refine ⟨⟨2*x, rfl⟩, ⟨0, by simp⟩, ?_⟩
+  constructor
+  · rintro ⟨t, rfl, h⟩
+    have hz : 2*x = 0 := by linear_combination -h
+    exact (show ∀ a : ZMod 5, 2*a = 0 → a = 0 by decide) x hz
+  · rintro rfl
+    exact ⟨0, by simp⟩
+
+#print axioms reachable_switch_pair
+
 end FunctionFieldLittlewood.TargetPreimage

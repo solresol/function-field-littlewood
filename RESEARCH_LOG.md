@@ -1,5 +1,39 @@
 # Research log
 
+## Thursday 24 December 2026 (Sydney)
+
+On the normalized F₅ 50-repeat exit, does matching moments one and three
+admit a false positive on the full reachable boundary? No. After imposing
+the outer square and three siblings, the full eight-coordinate image is
+the singleton (2,2,3,2; 2,0,2,4), in forcing/output order. The even moment
+is (2,0,1,1); the odd moments are (t,2+t,1+t,1+t). Every individual
+coordinate can match, but first minus third is 1 on the even point and
+−1 on the odd line. Both the two- and four-moment tests reject.
+
+Reproduce with `python3 -m search.forced_grandchildren` (exhausts the
+outer square splits) and `python3 -m search.reachable_switch` (under one
+second each). The latter takes a kernel in 13 variables over F₅, projects
+the lifts to the scale and all eight coordinates, then tests all 625
+moment vectors per child. A separate primal replay started from the forced
+wide query and enumerated each sibling split in path order (1,0,1);
+the successive boundary sets had sizes 1,5,1 and the same final point
+modulo five. Both routes use the same recursive child relations. No seed.
+
+The guarded Lean 4.35.0 build of FunctionFieldLittlewood.MergeResidual
+passed with the prepared pinned runtime. `reachable_switch_pair` proves
+from the reduced coordinate formulas that either selected coordinate can
+match separately at every scale, and the pair matches exactly at scale
+zero. Axiom audit: propext, Classical.choice, Quot.sound. The boundary
+and fibre computations are external to Lean. Challenge.lean:37 remains
+unfinished. Mathematical progress on this auxiliary exit only. No uniform
+upper bound, new r=1 result or characteristic-two conclusion follows.
+
+Consulted the 12 December in-repository literature checkpoint; the full
+weekly output was unavailable. [Lai–Sprang v1, 30 May 2026](https://arxiv.org/abs/2606.00633v1)
+was checked 24 December Sydney; its odd-characteristic failure theorem
+already covers this field. This local test concerns the separate sharp
+constant question.
+
 ## Wednesday 23 December 2026 (Sydney)
 
 Does the preceding merge force the perturbation s to vanish on the 22 December
