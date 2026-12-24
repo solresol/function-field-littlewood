@@ -1,5 +1,13 @@
 # Research roadmap
 
+## 25 December decision
+
+Retire a fixed nonzero fibre-constant scalar across repeat phases. For
+the accepting (1,1) exit, derive the two independent compatibility
+conditions on the normalized 25-point boundary plane from the sibling
+response difference. Determine how its rank and kernel change at the
+next phase, retaining multivalued fibres via their direction spaces.
+
 ## 24 December decision
 
 The full normalized switch image is a singleton. The scalar first minus

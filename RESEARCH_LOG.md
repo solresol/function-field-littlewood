@@ -1,5 +1,51 @@
 # Research log
 
+## Friday 25 December 2026 (Sydney)
+
+Can the 24 December first-minus-third discrepancy be derived before fixing
+the reachable boundary, then transported through both exits and repeat phases?
+For the (126,8) F₅ family let b be the eight forcing/output entries on
+the (1,0,1) inner path and w the four shared moments. At L=50, on both
+exits, the pulled-back even and odd sibling equations respectively imply
+w₁−w₃ = −A·b and −B·b, with A=(2,3,3,2,0,2,3,0) and
+B=(2,4,1,3,2,4,4,2). To derive each identity, substitute the twelve
+coordinate units into the parity split and pair their images with each
+child annihilator row. Appending (A,1,0,4,0) or (B,1,0,4,0) leaves the
+corresponding row space unchanged. Thus every allowed moment obeys its
+equation at every boundary. The switch singleton gives 1 and 4.
+
+On exit (1,1) at L=50 the normalized outer square fixes the wide input
+(0,2,3,3;4,4,1,4). Exhausting the three off-path sibling constraints
+leaves 25 boundaries. Both final siblings have moment coefficient rank
+four, so each forces a unique moment for each boundary. The scalar agrees
+on five boundaries. All four moments agree on just (1,1,1,3;2,4,4,1).
+This gives four reachable false positives even though the same boundary
+laws hold on both exits.
+
+On exit (1,0), homogeneous moment directions at (length, parity) =
+(50,odd), (51,even), (51,odd), (52,odd) include respectively
+(1,1,1,1), (3,1,1,1), (3,3,2,1), (3,3,0,1). These span F₅⁴.
+A linear scalar constant on each nonempty sibling fibre must kill each
+homogeneous direction of that sibling. Thus no fixed nonzero scalar is
+constant on all these sibling geometries. This obstruction concerns
+constancy, not all tests using projections or phase-dependent covectors.
+
+Reproduce with Python 3.12.14 from the project root:
+`python3 -m search.sibling_scalar_transport` (under one second, standard
+library, no seed). Each direction is checked by primal membership using
+the same recursive relations. The other exit exhausts all 625 split choices
+per boundary and all 625 moment vectors for each final boundary.
+`python3 -m search.forced_grandchildren` and
+`python3 -m search.reachable_switch` replay the two starting controls.
+Mathematical progress on the auxiliary F₅ sharpness question through exact
+finite obstructions. No uniform bound or new Lean theorem follows.
+
+The latest in-repository weekly human-literature checkpoint found was
+12 December. [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1), checked
+25 December Sydney, proves failure for every irreducible P over fields of
+odd characteristic. This experiment tests local compatibility for their
+stream. It gives no characteristic-two or new r=1 conclusion.
+
 ## Thursday 24 December 2026 (Sydney)
 
 On the normalized F₅ 50-repeat exit, does matching moments one and three
