@@ -1,5 +1,79 @@
 # Research log
 
+## Saturday 26 December 2026 (Sydney)
+
+Do the two moment tests on the accepting (1,1) exit survive one further
+repeat? From (126,8) append L repeats (1,1), the exit (1,1), then
+(0,1),(1,1),(1,1). Normalize the terminal output to (1,0,0,0).
+As in the 11 December wide test, delete the last row of the odd-child
+square. From this rectangle take its wide child, then the inner path
+(1,0,1). Exhausting the five off-path sibling constraints from the root
+gives successive image sizes 1,1,5,25,25 at both lengths. Use h for
+scale and x,y for the first two forcing entries of the innermost boundary.
+
+| L | Compatibility on the reached plane over F₅ | Kernel in (x,y,h) |
+| --- | --- | --- |
+| 50 | In the even-minus-odd response, the third coordinate is x−h and the first minus third is y−h. Their vanishing makes all four moments match. | The line (h,h,h), rank 2. At h=1 the common split is (4,3,3,3). |
+| 51 | The even domain requires y=2h, the odd domain y=3x+h. They meet at x=y=2h. There w₁+2w₄ must equal 4h on the even line and h on the odd line. | Zero, rank 3. Each sibling has solutions at the common domain point for h=1, but their lines are disjoint. |
+
+The normalized charts are affine planes. All split equations are linear
+before fixing h. Because the h=1 image is nonempty, its pairwise
+differences give the entire h=0 fibre. The ranks above count constraints
+after eliminating the moments and including the scale column.
+Keeping the L=50 plane fixed and applying the L=51 siblings also gives
+rank 3, by exact elimination. Independent exterior recurrence on the intact
+terminal squares confirms acceptance at 50 and rejection at 51.
+
+**Why one primitive root suffices to determine the two line parameters.**
+At an odd start 2s+1 with identical child relations, let g=(e,o) be an
+odd-row homogeneous split direction. The even-row test on Sg=(z·o,e),
+with pointwise multiplication by the root, equals the odd-row test on g.
+The forcing gains exactly the power of z between exponents s and s+1.
+The map is invertible at nonzero roots. Thus if the odd direction space
+is a line, the even direction space is its image under S. At any active
+primitive root j the determinant of the two directions there is
+eⱼ²−zⱼoⱼ². It is nonzero when zⱼ is nonsquare. Given points on both
+fibres, this root fixes both coefficients in the difference of points.
+The remaining roots give an exact test for a common split, even when an
+individual moment coordinate vanishes. The two domain tests come first.
+At L=51 the odd direction (3,3,2,1) maps to (4,3,3,3), three times
+the even generator (3,1,1,1).
+
+The general swap, transversality and remaining-root equivalence are
+kernel-checked. The earlier prime-root nonsquare theorem supplies the
+field condition when the root has the full two-primary order in Fₚ.
+For r=1 there is only one primitive root, so on this *same-relation,
+nonempty line* case the pivot exhausts the free root coordinates.
+For N=4 one other primitive root supplies two residuals. A proof of
+uniform Δₚ=2N still needs a reachable exit satisfying the domains and
+these residuals. [Lean statements](FunctionFieldLittlewood/RepeatCompatibility.lean)
+
+**Verification.** Python 3.12.14, standard library, no random seed.
+`python3 -m search.repeat_compatibility` (2.73 s) enumerates all 625
+splits per incoming boundary. It checks the complete charts, both square
+row bases, and independent terminal decisions. Lean starts from those
+charts and row spaces to derive both sibling responses and the projected
+kernels. Extraction of the finite data from the infinite stream was
+computational. The guarded default `lake build` (11.21 s) passed with the
+prepared Lean 4.35.0 and mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+All seven new theorem audits list only propext, Classical.choice and
+Quot.sound. Challenge.lean:37 still contains its separate placeholder.
+[Exact replay](search/repeat_compatibility.py)
+
+**Literature scope.** The latest accessible in-tree weekly checkpoint
+was 12 December. The 19 December scheduled review has no retrievable
+result in its run history. On 26 December Sydney we checked three primary sources.
+Lai–Sprang v1 (30 May) proves the positive lower bound for every
+irreducible P over every odd-characteristic field. Shallit–Shallit v3
+(16 December), §5, works with integer coefficients over the rationals.
+Badziahin–Pavlenkov–Zorin v1 (22 August) assumes a nonempty exceptional
+set for its arbitrary-q metric conclusion. This run advances the
+auxiliary odd-prime selector and supplies no characteristic-two
+construction. [Weekly checkpoint](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+· [Lai–Sprang, Theorem 1.2](https://arxiv.org/html/2606.00633v1)
+· [Shallit–Shallit, §5](https://arxiv.org/html/2612.10148v3#S5)
+· [Badziahin–Pavlenkov–Zorin](https://arxiv.org/abs/2608.22078v1)
+
 ## Friday 25 December 2026 (Sydney)
 
 Can the 24 December first-minus-third discrepancy be derived before fixing

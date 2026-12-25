@@ -1,5 +1,16 @@
 # Research roadmap
 
+## 26 December decision
+
+The (1,1) exit gains an independent homogeneous compatibility condition
+from length 50 to 51. On equal-square line fibres, determine both split
+parameters at one active primitive root using the nonsquare pivot.
+Next pull the two residuals at the *other* primitive root back to the
+preceding boundary, on the common domain. Determine which preceding
+sibling conditions force them to vanish and which require a choice of
+exit. This is the missing existence step for an N=4 selector.
+[Proof and phase comparison](RESEARCH_LOG.md#saturday-26-december-2026-sydney)
+
 ## 25 December decision
 
 Retire a fixed nonzero fibre-constant scalar across repeat phases. For
