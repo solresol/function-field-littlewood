@@ -1,5 +1,47 @@
 # Research log
 
+## Sunday 27 December 2026 (Sydney)
+
+Can the final off-path sibling repair a compatibility failure by changing
+the split at a fixed incoming boundary? Retain Saturday's normalized F₅
+path, row deletion and (1,1) exit. Let a,b be incoming forcing entries
+two and three immediately before the fifth sibling test, and x,y the
+outgoing chart coordinates of 26 December. All 25 incoming pairs occur
+once. The outgoing image has 25 points at both lengths, but that total
+conceals a change in how the previous merge works.
+
+| Repeats | Exact fibre above (a,b), in F₅ | Consequence |
+| --- | --- | --- |
+| 50 | Empty unless b=1+3a. On that line x=1+2a and y is arbitrary. | Compatibility requires x=y=1. Exactly (a,b)=(0,1) can succeed, and there the final choice sets y=1. |
+| 51 | Singleton (x,y)=(4+3a+4b,1+2a+4b). The linear part has determinant 4. | The common domain x=y=2 pulls back to (2,3). Its forced continuation leaves the two moment lines disjoint. |
+
+Thus a last-sibling correction of both residuals from arbitrary inputs
+already fails at length 50. The week's fixed scalar and single-coordinate
+tests can be retired. A selector must account for which earlier boundaries
+reach the sibling domain and which residuals can vary inside a fibre.
+At r=1 the existing active nonsquare pivot exhausts the primitive roots
+under the nonempty line hypotheses. At N=4 the other root still supplies
+compatibility equations. Neither calculation supplies a uniform exit.
+
+**Mathematical progress on the auxiliary finite problem.** These are exact
+graphs of two prescribed merges. The independent exterior recurrence checks
+only the terminal decisions. The graph extraction uses exhaustive arithmetic
+in Python 3.12.14 (standard library, no randomness), all 625 four-moment
+splits per reached boundary, from (126,8) with Saturday's suffix.
+`python3 -m search.repeat_compatibility` took 4.90 s.
+**Verification.** The prepared readiness checks and guarded
+`lake build FunctionFieldLittlewood.RepeatCompatibility` passed with Lean
+4.35.0. The build checks Saturday's compatibility theorems, while today's
+graphs are computational. Challenge.lean:37 remains outside this argument.
+
+The latest in-tree weekly literature review is dated 12 December. A later
+completed review was unavailable in the checkout. Lai–Sprang v1, checked
+27 December Sydney, covers every irreducible P over odd-characteristic
+ground fields. This week's result concerns sharpness for their stream.
+Both uniform Δₚ=2N and the project's characteristic-two target retain
+their previous status. [Weekly checkpoint](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+· [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1)
+
 ## Saturday 26 December 2026 (Sydney)
 
 Do the two moment tests on the accepting (1,1) exit survive one further

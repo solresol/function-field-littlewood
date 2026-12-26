@@ -34,6 +34,7 @@ def reachable_plane(engine, length):
     shape = (t, n, n)
     points = {TARGET}
     sizes = []
+    last_fibres = {}
     for depth, parity in enumerate((1, 1, 1, 0, 1)):
         if depth == 1:
             # The prior wide test deletes exactly the last row of the odd square.
@@ -44,11 +45,16 @@ def reachable_plane(engine, length):
         space = engine.recursive(*sibling)
         following = set()
         for point in points:
+            if depth == 4:
+                last_fibres[point] = set()
             for w in SPLITS:
                 _, a, b = split(*shape, 1 - parity, point[:4], point[4:], w)
                 if basis((*space, (*a, *b)), 5) == space:
                     _, u, v = split(*shape, parity, point[:4], point[4:], w)
-                    following.add(tuple(i % 5 for i in (*u, *v)))
+                    target = tuple(i % 5 for i in (*u, *v))
+                    following.add(target)
+                    if depth == 4:
+                        last_fibres[point].add(target[:2])
         shape = split(*shape, parity, ZERO, ZERO, ZERO)[0]
         points = following
         sizes.append(len(points))
@@ -57,6 +63,16 @@ def reachable_plane(engine, length):
     plane = {tuple((c + x*a + y*b) % 5 for c, a, b in zip(offset, dx, dy, strict=True))
              for x, y in product(range(5), repeat=2)}
     assert points == plane and shape[0] % 8 == 1
+    # The second and third incoming forcing entries parametrize the entire
+    # preceding plane. Check the outgoing chart fibre for each incoming point.
+    assert {point[1:3] for point in last_fibres} == set(product(range(5), repeat=2))
+    for point, fibre in last_fibres.items():
+        a, b = point[1:3]
+        if length == 50:
+            expected = {((1 + 2*a) % 5, y) for y in range(5) if b == (1 + 3*a) % 5}
+        else:
+            expected = {((4 + 3*a + 4*b) % 5, (1 + 2*a + 4*b) % 5)}
+        assert fibre == expected
     return shape
 
 

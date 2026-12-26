@@ -1,5 +1,16 @@
 # Research roadmap
 
+## 27 December decision
+
+Compare the two exit relations on a common upstream boundary. At length 50
+the final off-path sibling restricts the incoming plane to a line and
+allows one output coordinate to vary. At 51 it acts bijectively. Derive
+these projection ranks from the sibling equations and identify when a choice
+of exit avoids the common-domain discrepancy. For Lean, prove the general
+affine-fibre criterion: an incoming point admits a compatible continuation
+iff its fibre is nonempty and the residual of one lift lies in the image
+of the vertical directions under the residual map.
+
 ## 26 December decision
 
 The (1,1) exit gains an independent homogeneous compatibility condition
