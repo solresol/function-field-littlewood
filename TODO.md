@@ -1,5 +1,14 @@
 # Research roadmap
 
+## 28 December decision
+
+On the intact depth-three path (1,0,0), length 50 needs both the changed
+demand and the larger square. At 51 neither exit reaches the square.
+Pull the third off-path constraint at 51 back to the five points after
+(1,0). Determine whether a common covector excludes both exits, or whether
+the two obstructions require different conditions before the exit.
+[Exact comparison](RESEARCH_LOG.md#monday-28-december-2026-sydney)
+
 ## 27 December decision
 
 Compare the two exit relations on a common upstream boundary. At length 50

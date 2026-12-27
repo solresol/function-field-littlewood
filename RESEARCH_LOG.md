@@ -1,5 +1,55 @@
 # Research log
 
+## Monday 28 December 2026 (Sydney)
+
+For the two exits after 50 or 51 repeats from (126,8) over F₅, can changing
+the local square alone repair the normalized continuation, or must the
+other siblings change the boundary they supply? Use the intact endpoint
+with the usual three suffix digits (0,1),(1,1),(1,1). Follow row parities
+(1,0,0), imposing the omitted sibling at each step. This path was selected
+from the eight depth-three paths because both exit demands are nonempty at
+50 and its two squares have the same shift and consecutive sizes. No row
+is deleted in forming the demands.
+
+Write W for their common wide rectangle (t,n,n+1), with n the smaller
+size. Both square relations lie in W: append a zero coefficient in the
+smaller case and omit the last equation in the larger case. These
+operations preserve the four forcing and four moment coordinates.
+
+| Repeats | Exit | Successive normalized image sizes | Final demand (forcing; moments) | Membership in W / small square / large square |
+| --- | --- | --- | --- | --- |
+| 50 | (1,0) | 1,5,1 | (3,3,4,3;1,1,4,0) | no / no / no |
+| 50 | (1,1) | 1,5,1 | (0,3,2,3;3,2,2,0) | yes / no / yes |
+| 51 | either | 1,5,0 | empty | no demand reaches the test |
+
+At 50 the row (0,1,4,2;2,0,1,0) annihilates W but pairs to 1 with the
+switch demand. Consequently neither exchanging just the demand nor
+exchanging just the square repairs the switch. Both changes are necessary
+in this two-by-two comparison. At 51, even allowing an arbitrary terminal
+relation on this path cannot repair either exit: the third off-path
+constraint has already excluded all five inputs. This locates a different
+obstruction from the disjoint lines in Sunday's row-deleted query.
+
+**Mathematical progress on auxiliary sharpness**, exact for these two
+lengths, exits, and the fixed suffix. The comparison does not yield an
+all-phase selector or establish Δₚ=2N. For r=1 the previous single
+primitive-root pivot still exhausts the nonempty equal-square line
+case. No characteristic-two candidate or Lean theorem is asserted.
+
+Run `python3 -m search.common_exit_rectangle` (Python 3.12.14,
+standard library, 3.0 seconds, deterministic). Each path uses 13 columns:
+one scale and four split parameters at each of three levels. Kernel
+projection and exhaustive enumeration of the projected space give the
+normalized demands. An independently integer-seeded exterior recurrence
+checks all four adjacent relations at both lengths. The demand extraction
+itself uses the root-coordinate recursion. Prepared runtime readiness passed.
+The latest in-tree weekly checkpoint located was 12 December. Lai–Sprang
+v1, checked 28 December Sydney, already proves failure for every
+irreducible P over every field of odd characteristic. The binary screening
+decisions in that checkpoint stand.
+[Weekly review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+· [Primary paper](https://arxiv.org/abs/2606.00633v1)
+
 ## Sunday 27 December 2026 (Sydney)
 
 Can the final off-path sibling repair a compatibility failure by changing
