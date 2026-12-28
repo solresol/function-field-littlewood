@@ -22,6 +22,24 @@ theorem residual_eq_iff (U : V →ₗ[K] E) (A : Z →ₗ[K] E) (B : W →ₗ[K]
     residual U A z = residual U B w ↔ ∃ x, U x = A z - B w := by
   exact Submodule.Quotient.eq (LinearMap.range U)
 
+/-- After earlier siblings restrict the incoming boundary to z + D, a last
+sibling can absorb its residual exactly when the residual at z lies in the
+image of the reachable directions. The split map U may be singular. -/
+theorem affine_sibling_compatibility (U : V →ₗ[K] E) (A : Z →ₗ[K] E)
+    (D : Submodule K Z) (z : Z) :
+    (∃ d ∈ D, ∃ x, U x = A (z + d)) ↔ residual U A z ∈ D.map (residual U A) := by
+  constructor
+  · rintro ⟨d, hd, x, hx⟩
+    refine ⟨-d, D.neg_mem hd, ?_⟩
+    apply Eq.symm
+    apply (residual_eq_iff U A A z (-d)).mpr
+    exact ⟨x, by simpa using hx⟩
+  · rintro ⟨d, hd, he⟩
+    obtain ⟨x, hx⟩ := (residual_eq_iff U A A z d).mp he.symm
+    exact ⟨-d, D.neg_mem hd, x, by simpa [sub_eq_add_neg] using hx⟩
+
+#print axioms affine_sibling_compatibility
+
 variable {V' E' : Type*} [AddCommGroup V'] [Module K V']
   [AddCommGroup E'] [Module K E']
 

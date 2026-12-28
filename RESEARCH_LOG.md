@@ -1,5 +1,50 @@
 # Research log
 
+## Tuesday 29 December 2026 (Sydney)
+
+After the first two sibling tests at repeat 51, can a single homogeneous
+functional of the eight incoming coordinates exclude both intact exits?
+Use the coordinates immediately before the last split, in root order
+1,2,3,4 for forcing and then moments. For each exit project the third
+sibling's compatible lifts onto these coordinates, allowing all incoming
+boundaries before intersecting with the reachable line.
+
+The switch domain has dimension seven over F₅. Its annihilator is generated
+by L = (3,0,0,2;4,1,4,1). The repeat domain has dimension six and is
+contained in the switch domain. Thus L spans the common annihilator.
+On the five reachable switch points L is constantly 3. On the repeat
+line it takes every field value once. The repeat point
+(0,0,2,0;4,4,1,1) therefore passes the switch equation. The additional row
+(3,0,0,2;4,0,0,1) vanishes on the repeat domain and takes value 2 on its
+whole reachable line. No common row annihilating both full domains excludes
+both lines. This comparison concerns these incoming coordinates; it leaves
+open joint obstructions using earlier split variables.
+
+Lean theorem `affine_sibling_compatibility` in MergeResidual gives a
+field-independent test. Write the last sibling equations as Ux = A(z+d),
+where the reachable directions d form a subspace D. Reduce A modulo
+the range of the free split map U, obtaining R. A continuation exists
+exactly when Rz belongs to R(D). This keeps the affine origin and direction
+together and permits singular split maps. The proof uses the existing
+residual quotient lemma. The F₅ rank and evaluation data above are
+computational, independent of the formal proof of this criterion.
+
+Reproduce from e853646 with this change: `python3 -m search.third_sibling_covector`
+(Python 3.12.14, 0.14 s, standard library, no random seed). Integer seed
+(126,8), 51 repeats, two exits, unchanged suffix and row path (1,0,0)
+from Monday. Twelve unit columns encode eight boundary and four split
+coordinates. Direct enumeration of all 625 splits for each of ten
+reachable points cross-checks elimination using primal membership in
+the same recursive sibling relation. Prepared checker passed, including
+exact dependency heads and imports. Guarded pinned Lean/Lake 4.35.0
+`lake build FunctionFieldLittlewood.MergeResidual` compiled the module
+in 4.3 s. Its theorem audit lists propext, Classical.choice and Quot.sound.
+Latest in-tree literature checkpoint consulted on 29 December was
+12 December (7dcc87d); its odd-characteristic and binary screening
+decisions stand. Mathematical progress on the auxiliary selector problem:
+the criterion is general, the exit comparison is confined to repeat 51,
+and the all-phase existence step for Δₚ=2N remains open.
+
 ## Monday 28 December 2026 (Sydney)
 
 For the two exits after 50 or 51 repeats from (126,8) over F₅, can changing

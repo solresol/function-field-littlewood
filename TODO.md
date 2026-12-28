@@ -1,5 +1,15 @@
 # Research roadmap
 
+## 29 December decision
+
+At repeat 51 the repeat-compatible third-sibling domain is a hyperplane
+inside the switch-compatible domain. Its additional equation excludes the
+unique reachable repeat point surviving the switch equation. Determine
+from the adjacent rectangle maps when the domains nest and when the extra
+equation is constant on the surviving fibre. Use the residual-image
+criterion to track the affine origin and directions across repeat phases.
+[Calculation and Lean criterion](RESEARCH_LOG.md#tuesday-29-december-2026-sydney)
+
 ## 28 December decision
 
 On the intact depth-three path (1,0,0), length 50 needs both the changed
