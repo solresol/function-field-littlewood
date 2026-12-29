@@ -1,5 +1,62 @@
 # Research log
 
+## Wednesday 30 December 2026 (Sydney)
+
+Can the third sibling domains nest for structural reasons? Yes. For the
+F₅ split at a common shift, the following test needs only the square
+and the primitive projections of its two distinct one-dimensional
+extensions. It does not assume square invertibility.
+
+Write R(m,n) for the relation (u,v) with Hx=U_m u and v=U_nᵀx at fixed
+shift, as in search/terminal_boundary_relation.py. Its orthogonal under
+the pairing a·v − b·u is R(n,m). Indeed annihilation says the row
+(−bᵀ,aᵀU_nᵀ) kills the kernel of [−U_m,H], hence is a row combination
+with multiplier y, giving b=U_mᵀy and Hᵀy=U_n a. The converse follows
+by substitution. The free split parameters independently fill all four
+primitive forcing and moment coordinates (roots 2,3), by nonzero
+scaling and permutation. Thus the incoming equations are exactly the
+transpose relation intersected with K, the kernel of primitive projection
+π, pulled back by the pairing. This pullback is injective on K since
+the four remaining child coordinates are independent linear forms on
+the parent (see split in search/switch_parameter_transport.py).
+
+The tall siblings R(m,m−1), R(m+1,m) transpose to W₋=R(m−1,m),
+W₊=R(m,m+1). Both contain S=R(m,m), by dropping a row or padding a
+zero. Suppose each extends S by one dimension and they differ. Then
+their intersection is S. The shared equations are precisely S∩K.
+Each side adds 1 + dim πS − dim πW equations by rank-nullity.
+Equivalently the new vector supplies an equation iff its primitive
+part can be cancelled by a square vector. If both add one, the domains
+are incomparable. If just one does, that domain is strictly smaller.
+If neither does, they coincide. Equal extensions give equal domains
+directly. This test concerns the off-path sibling alone.
+
+For a new equation E and shared equations C, its restriction to a
+nonempty surviving fibre (z+D)∩ker C is constant iff E kills D∩ker C,
+equivalently E|D is a row combination λC|D by the same kernel argument.
+The constant is then (E−λC)z. Otherwise every field value occurs.
+This distinguishes cancellation on reachable directions from cancellation
+of primitive coordinates in the square.
+
+Exact check from 6c43a36, same seed (126,8), suffix and path as Tuesday,
+both exits at lengths 50 and 51. Dimensions of (S,W₋,W₊) are (4,5,5)
+with distinct extensions. Primitive ranks are (4,4,4) at 50, so the two
+domains are incomparable, and (3,4,3) at 51, giving strict nesting.
+At 51 the pure root-4 forcing vector in W₊ gives E=4(v₂−v₃) on parent
+moments. With C=2L for Tuesday's L, E−2C is constantly 2 on the repeat
+line although C and E each vary. Thus the constant obstruction requires
+tracking the reachable direction even with this simple border vector.
+
+Run python3 -m search.sibling_border (Python 3.12.14 standard library,
+about 0.16 s, deterministic). Direct tall projections check the dual
+rows using the same recursive relations. Tuesday's exhaustive split
+check also passed. Ordinary proof and finite calculation only. Latest
+in-tree weekly review found was 12 December, no later review available.
+[Lai–Sprang v1](https://arxiv.org/abs/2606.00633) abstract checked
+30 December Sydney covers all odd characteristics and irreducible P.
+This is auxiliary progress toward Δₚ=2N, with no uniform selector,
+change to the r=1 comparison or binary frontier, or Lean claim.
+
 ## Tuesday 29 December 2026 (Sydney)
 
 After the first two sibling tests at repeat 51, can a single homogeneous

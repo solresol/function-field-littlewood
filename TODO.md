@@ -1,5 +1,13 @@
 # Research roadmap
 
+## 30 December decision
+
+Track the primitive projection of each transposed border modulo the
+square projection under a repeat digit. Determine whether the rank
+changes force a nonzero residual on the reachable directions or whether
+the affine origin must be propagated separately.
+[Border criterion](RESEARCH_LOG.md#wednesday-30-december-2026-sydney)
+
 ## 29 December decision
 
 At repeat 51 the repeat-compatible third-sibling domain is a hyperplane
