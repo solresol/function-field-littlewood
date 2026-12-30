@@ -1,5 +1,36 @@
 # Research log
 
+## Thursday 31 December 2026 (Sydney)
+
+Can one digit update both projected border rank and the reachable
+residual without choosing an inverse? In MergeResidual.lean,
+digit_projection_rank gives rank(P on ker C) = rank(C,P) − rank C
+for a finite-dimensional parameter space. For Wednesday's test take
+parameters for each of S, W₋ and W₊ separately, impose the digit's
+matching equations C and read the primitive output P. The change from
+square to border is the gain in stacked rank minus the gain in matching
+rank. Redundant parameters are harmless.
+
+For a compatible lift z and incoming directions D, digit_affine_image
+gives the exact output Pz + P(D ∩ ker C). With the first split still
+among the parameters, digit_next_sibling_iff tests absorption by the
+next private split U using P = A modulo range U. Thus even when the
+direction image vanishes, feasibility requires Pz = 0. This explains
+why the rank calculation alone does not evaluate a constant. Whether
+actual repeat digits constrain that constant remains unresolved.
+
+Verification progress toward Δₚ = 2N. These are general Lean lemmas.
+No identification with the concrete repeat maps yet, no new search,
+no change to r=1 or characteristic two. From dcb7f84, shared check.py
+passed, guarded lake build FunctionFieldLittlewood.MergeResidual took
+7.2 s with Lean 4.35.0 and locked mathlib 56a00585. Axiom reports use
+only propext, Classical.choice and Quot.sound or subsets.
+Latest available [weekly review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+was 12 December. [Lai–Sprang v1](https://arxiv.org/abs/2606.00633)
+abstract checked 31 December Sydney covers every irreducible P over
+odd-characteristic fields. The prescribed stream's sharp constant is
+a separate question.
+
 ## Wednesday 30 December 2026 (Sydney)
 
 Can the third sibling domains nest for structural reasons? Yes. For the

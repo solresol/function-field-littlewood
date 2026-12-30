@@ -1,6 +1,7 @@
 module
 
 public import FunctionFieldLittlewood.TargetPreimage
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
@@ -39,6 +40,67 @@ theorem affine_sibling_compatibility (U : V →ₗ[K] E) (A : Z →ₗ[K] E)
     exact ⟨-d, D.neg_mem hd, x, by simpa [sub_eq_add_neg] using hx⟩
 
 #print axioms affine_sibling_compatibility
+
+/-- Stack digit compatibility C with the desired primitive projection P.
+Subtracting the constraint rank counts exactly the projected directions
+that survive the digit, even with redundant split parameters. -/
+theorem digit_projection_rank [FiniteDimensional K Z] (C : Z →ₗ[K] E) (P : Z →ₗ[K] W) :
+    Module.finrank K (LinearMap.range (C.prod P)) =
+      Module.finrank K (LinearMap.range C) +
+      Module.finrank K ((LinearMap.ker C).map P) := by
+  let F := P.comp (LinearMap.ker C).subtype
+  have hr : LinearMap.range F = (LinearMap.ker C).map P := by
+    ext w
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨x, x.property, rfl⟩
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨⟨x, hx⟩, rfl⟩
+  have hk : (LinearMap.ker F).map (LinearMap.ker C).subtype =
+      LinearMap.ker (C.prod P) := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact LinearMap.mem_ker.mpr (Prod.ext (LinearMap.mem_ker.mp y.property)
+        (LinearMap.mem_ker.mp hy))
+    · intro hx
+      have h := LinearMap.mem_ker.mp hx
+      exact ⟨⟨x, LinearMap.mem_ker.mpr (congrArg Prod.fst h)⟩,
+        LinearMap.mem_ker.mpr (congrArg Prod.snd h), rfl⟩
+  have h := F.finrank_range_add_finrank_ker
+  rw [hr, ← Submodule.finrank_map_subtype_eq (LinearMap.ker C), hk] at h
+  have h₁ := C.finrank_range_add_finrank_ker
+  have h₂ := (C.prod P).finrank_range_add_finrank_ker
+  omega
+
+/-- Once a compatible lift z is known, replace the whole incoming affine
+space by its projected origin and the surviving directions. P may itself
+be the next sibling's quotient residual. -/
+theorem digit_affine_image (C : Z →ₗ[K] E) (P : Z →ₗ[K] W)
+    (D : Submodule K Z) (z : Z) (w : W) :
+    (∃ d ∈ D, C (z + d) = C z ∧ P (z + d) = w) ↔
+      w - P z ∈ (D ⊓ LinearMap.ker C).map P := by
+  simp only [map_add, add_eq_left, Submodule.mem_map, Submodule.mem_inf,
+    LinearMap.mem_ker]
+  constructor
+  · rintro ⟨d, hd, hc, rfl⟩
+    exact ⟨d, ⟨hd, hc⟩, by abel⟩
+  · rintro ⟨d, ⟨hd, hc⟩, he⟩
+    exact ⟨d, hd, hc, by rw [he]; abel⟩
+
+#print axioms digit_projection_rank
+#print axioms digit_affine_image
+
+/-- Propagate one compatible digit into a second sibling with its own
+private split. The first split is retained in Z throughout. -/
+theorem digit_next_sibling_iff (C : Z →ₗ[K] W) (U : V →ₗ[K] E) (A : Z →ₗ[K] E)
+    (D : Submodule K Z) (z : Z) :
+    (∃ d ∈ D, C (z + d) = C z ∧ ∃ x, U x = A (z + d)) ↔
+      residual U A z ∈ (D ⊓ LinearMap.ker C).map (residual U A) := by
+  rw [← affine_sibling_compatibility]
+  simp only [map_add, add_eq_left, Submodule.mem_inf, LinearMap.mem_ker, and_assoc]
+
+#print axioms digit_next_sibling_iff
 
 variable {V' E' : Type*} [AddCommGroup V'] [Module K V']
   [AddCommGroup E'] [Module K E']

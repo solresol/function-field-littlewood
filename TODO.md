@@ -1,5 +1,12 @@
 # Research roadmap
 
+## 31 December decision
+
+Identify C and P for one concrete repeat step on the square and both
+transposed borders. Compare their stacked and matching rank gains,
+then test whether identical gains can give different residual vanishing
+at compatible lifts. [Lean update](RESEARCH_LOG.md#thursday-31-december-2026-sydney)
+
 ## 30 December decision
 
 Track the primitive projection of each transposed border modulo the
