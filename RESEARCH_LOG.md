@@ -1,5 +1,56 @@
 # Research log
 
+## Friday 1 January 2027 (Sydney)
+
+Can the two border rank gains and the rank of the residual on reachable
+directions decide third-sibling compatibility? No, even on the same
+repeat exit with full primitive square rank.
+
+Over F₅ start at (q,k)=(126,8), append L copies of (1,1) then
+(1,1),(0,1),(1,1),(1,1) by doubling and adding, t=q+1. Follow row
+parities (1,0,0) from the square with zero forcing and root-one moment
+one, all others zero. Write (a,h+1,h) for the third off-path shape.
+At shift a use S, W₋, W₊ of 30 December with square size h.
+For each shape use 12 parameters (parent forcing, moments, private
+split). C stacks the two child annihilators composed with their split
+maps. P selects parent forcing and moments at roots 2,3. Then ker C
+projects to the relation by definition of the parity merge. At L=14
+and 32 the pairs (rank C, rank [C;P]) are respectively (8,12),
+(7,11),(7,11) in S,W₋,W₊ order for both lengths. Hence there is no
+shared equation and W₊ supplies one equation E.
+
+After two siblings the exact line is z + F₅ d in forcing then moment
+order (roots 1,2,3,4). Digits below are individual field elements.
+
+| L | E | z | d | Ed | Ez |
+|---|---|---|---|---|---|
+|14|10043232|00344330|01300000|0|3|
+|32|12341324|00304204|01100000|0|0|
+
+Thus the third sibling admits none versus all five. The mechanisms
+differ. On a pure primitive forcing direction the odd row split sends
+those two entries to a multiple of their difference at root 4, since
+2 = −3. Thus Ed factors as E₂(d₂−d₃) with one-based forcing indices.
+At 14 the coefficient vanishes, at 32 the difference vanishes. This
+refutes the rank summary, leaving open a rule using the actual maps.
+Passing this sibling does not imply passing the remaining square.
+
+Deterministic exploration L=0..59 both exits, then 0..500 repeat only
+looking for a stronger collision (no opposite constant outcomes found
+with identical normalized row or identical direction among five-point
+lines with full primitive square rank). Reproduce the separating pair
+with python3 -m search.repeat_rank_separator from the project root
+(Python 3.12.14 standard library, 0.65 s). All 625 private choices per
+reachable point replayed at each split. Exterior recursion cross-checks
+S, W₊ and its transpose at the final sibling, not the entire path.
+
+Auxiliary computational progress toward Δₚ=2N only. No uniform bound,
+Lean claim or change to r=1 or characteristic two. Latest available
+[review](results/2026-11-06-literature-review.md#12-december-2026-sydney-checkpoint)
+was 12 December. [Lai–Sprang v1](https://arxiv.org/abs/2606.00633v1)
+abstract checked 1 January Sydney covers every irreducible P in odd
+characteristic, a different assertion from sharpness for this stream.
+
 ## Thursday 31 December 2026 (Sydney)
 
 Can one digit update both projected border rank and the reachable

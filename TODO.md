@@ -1,5 +1,13 @@
 # Research roadmap
 
+## 1 January 2027 decision
+
+Rank gains and residual direction rank miss the [14/32 separation](RESEARCH_LOG.md#friday-1-january-2027-sydney).
+For repeat lines parallel to the primitive forcing plane, derive from the
+first two siblings when the direction has equal coordinates and when the
+third equation ignores that plane. Track the constant separately and test
+whether either cancellation mechanism forces its value to vanish.
+
 ## 31 December decision
 
 Identify C and P for one concrete repeat step on the square and both
