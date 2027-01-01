@@ -1,5 +1,13 @@
 # Research roadmap
 
+## 2 January 2027 decision
+
+Use [the row criterion](RESEARCH_LOG.md#saturday-2-january-2027-sydney)
+to transport the background value m b and, when fixed, the primitive
+difference l b through one repeat. For nonzero a, test whether the actual
+border relations force m b = −a l b whenever D is fixed. The abstract
+linear equations alone leave the background value free.
+
 ## 1 January 2027 decision
 
 Rank gains and residual direction rank miss the [14/32 separation](RESEARCH_LOG.md#friday-1-january-2027-sydney).

@@ -1,5 +1,43 @@
 # Research log
 
+## Saturday 2 January 2027 (Sydney)
+
+Can the first two siblings certify each cause of a constant third
+residual, including its value, without propagating a chosen lift?
+[RepeatObstruction](FunctionFieldLittlewood/RepeatObstruction.lean)
+gives an exact scalar criterion over a field. Stack normalization and
+the first two sibling equations as C x = b, assumed consistent. Include
+private splits in x, as in search/common_exit_rectangle.py reached.
+Pull back the third row R and primitive forcing difference D = u₂ − u₃
+along the same path. For pure primitive forcing variations the odd
+split gives R d = a D d on ker C (a = E₂ in yesterday's coordinates).
+This last identification is input to the Lean argument.
+
+By sibling_row_iff, R − a D = m C for some row m, even for redundant C.
+repeat_constant_iff says R is constant exactly if a = 0 or D = l C.
+repeat_reject_split proves rejection for a = 0 exactly when m b ≠ 0.
+For a ≠ 0 it requires D = l C and m b + a l b ≠ 0. Otherwise some
+lift passes. These evaluations are independent of row representatives
+since b is in the image. Neither mechanism forces acceptance abstractly:
+take C(x,y)=x, b=1, D=x, and vary m freely. The open issue is how
+the actual repeat constrains m.
+
+Replay of yesterday's exact F₅ inputs and endpoints (no randomness):
+at 14, D(d)=3, a=0 and m b=3. At 32, D(d)=0 and D(z)=2,
+so a=2 gives m b=1 and the two nonzero terms 1+4 cancel.
+Python 3.12.14, python3 -m search.repeat_rank_separator (2.30 s),
+then subtract a D(z) from Ez. Guarded Lean 4.35.0 lake build
+FunctionFieldLittlewood.RepeatObstruction (8.42 s), unchanged pins.
+All three printed theorem dependencies use only propext, Classical.choice
+and Quot.sound. Finite replay and path identification remain outside Lean.
+
+Mathematical progress on conditional auxiliary transport only. No
+uniform Δ bound, change to r=1, or characteristic-two result. Latest
+in-tree weekly review found was 12 December, consulted 2 January.
+[Lai–Sprang v1, Theorem 1.2](https://arxiv.org/html/2606.00633v1)
+concerns odd-characteristic failure as recorded there. No new literature
+or priority claim.
+
 ## Friday 1 January 2027 (Sydney)
 
 Can the two border rank gains and the rank of the residual on reachable

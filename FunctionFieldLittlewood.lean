@@ -26,6 +26,7 @@ public import FunctionFieldLittlewood.CorrelatedState
 public import FunctionFieldLittlewood.TargetPreimage
 public import FunctionFieldLittlewood.RepeatCompatibility
 public import FunctionFieldLittlewood.MergeResidual
+public import FunctionFieldLittlewood.RepeatObstruction
 public import FunctionFieldLittlewood.BinomialNonvanishing
 public import FunctionFieldLittlewood.TerminalDetection
 public import FunctionFieldLittlewood.EvenShift
